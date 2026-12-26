@@ -1,0 +1,39 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Real estate",
+    "description": "Starter agency site: listing post type with status, type, price, beds and baths, sample listings, sell with us, agents and contact pages.",
+    "author": "wordpress-agent-guide"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "landingPage": "/",
+  "login": true,
+  "siteOptions": {
+    "blogname": "Your Realty",
+    "blogdescription": "Homes in Your Town, sold with care",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/real-estate-content-model.php",
+      "data": "<?php\n/**\n * Plugin Name: Real estate content model (starter)\n * Description: Listing post type with status and property type taxonomies and price, beds, baths and area fields. Move into a real plugin for production.\n */\nadd_action( 'init', function () {\n\tregister_post_type( 'listing', array(\n\t\t'label'        => 'Listings',\n\t\t'public'       => true,\n\t\t'show_in_rest' => true,\n\t\t'has_archive'  => true,\n\t\t'menu_icon'    => 'dashicons-admin-home',\n\t\t'rewrite'      => array( 'slug' => 'listings' ),\n\t\t'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),\n\t) );\n\tforeach ( array( 'listing_status' => 'Status', 'property_type' => 'Property types' ) as $tax => $label ) {\n\t\tregister_taxonomy( $tax, 'listing', array( 'label' => $label, 'hierarchical' => true, 'show_in_rest' => true ) );\n\t}\n\tforeach ( array( 'price' => 'integer', 'beds' => 'integer', 'baths' => 'number', 'area_sqft' => 'integer', 'address' => 'string' ) as $key => $type ) {\n\t\tregister_post_meta( 'listing', $key, array( 'type' => $type, 'single' => true, 'show_in_rest' => true ) );\n\t}\n} );\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\nforeach ( array( 'For sale', 'For rent', 'Sold' ) as $t ) { wp_insert_term( $t, 'listing_status' ); }\nforeach ( array( 'House', 'Apartment', 'Land' ) as $t ) { wp_insert_term( $t, 'property_type' ); }\nforeach ( array( array( 'Three-bedroom house near the park', 'For sale', 'House', 425000, 3, 2 ), array( 'Bright two-bedroom apartment', 'For rent', 'Apartment', 1850, 2, 1 ) ) as $l ) {\n\t$id = wp_insert_post( array( 'post_type' => 'listing', 'post_status' => 'publish', 'post_title' => $l[0], 'post_excerpt' => 'One line on what makes it special.',\n\t\t'post_content' => p( 'Description, rooms, recent updates, neighborhood, schools and transport. Add a gallery and a floor plan.' ) ) );\n\twp_set_object_terms( $id, $l[1], 'listing_status' );\n\twp_set_object_terms( $id, $l[2], 'property_type' );\n\tupdate_post_meta( $id, 'price', $l[3] );\n\tupdate_post_meta( $id, 'beds', $l[4] );\n\tupdate_post_meta( $id, 'baths', $l[5] );\n\tupdate_post_meta( $id, 'address', '123 Example Street, Your Town' );\n}\n$home = bp_page( 'Home',\n\th( 'Homes in Your Town, sold with care', 1 ) .\n\tp( 'Local agents who know every street. Free valuation in 48 hours.' ) .\n\tbtn( 'See listings', '/listings/' ) .\n\tp( '<a href=\"/sell-with-us/\">Thinking of selling? Get a valuation</a>' )\n);\nfront( $home );\nbp_page( 'Sell with us', p( 'How you value, market and sell a home, your fees, and a valuation request form.' ) );\nbp_page( 'Our agents', p( 'Photo, license number, areas and contact details for each agent.' ) );\nbp_page( 'Neighborhoods', p( 'A short guide to each area you cover: homes, schools, transport, prices.' ) );\nbp_page( 'Contact', p( 'Office address, phone, hours and a contact form.' ) );\nflush_rewrite_rules();\n\nremove_samples();\n"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+      "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=real-estate\">' . \"\\n\";\n} );\n"
+    }
+  ]
+}

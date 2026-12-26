@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Faith community",
+        "description": "Starter faith community site: service times, plan your visit, beliefs, sermons as posts with audio, groups, events, give and contact. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Community Church",
+        "blogdescription": "All are welcome",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction audio( $src ) { return '<!-- wp:audio --><figure class=\"wp-block-audio\"><audio controls src=\"' . $src . '\"></audio></figure><!-- /wp:audio -->' . \"\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n// Sermons are posts in a Sermons category, each with an audio player. A podcast plugin adds the feed podcast apps need.\n$sermons = wp_insert_term( 'Sermons', 'category' );\nforeach ( array( 'Week 1: Where to begin', 'Week 2: Carrying each other' ) as $i => $t ) {\n\t$id = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $t, 'post_date' => gmdate( 'Y-m-d H:i:s', time() - ( 2 - $i ) * WEEK_IN_SECONDS ), 'post_content' => audio( 'https://example.com/audio/sermon-' . ( $i + 1 ) . '.mp3' ) . p( 'Series: Hope in hard times. Reading, speaker, and a short summary.' ) ) );\n\tif ( ! is_wp_error( $sermons ) ) { wp_set_post_categories( $id, array( $sermons['term_id'] ) ); }\n}\n$home = bp_page( 'Home',\n\th( 'All are welcome', 1 ) .\n\tp( '<strong>Sundays at 10:00</strong> · 123 Example Street · Children\\'s program and step-free access' ) .\n\tbtn( 'Plan your visit', '/plan-your-visit/' ) .\n\tul( array( '<a href=\"/category/sermons/\">Listen to recent sermons</a>', '<a href=\"/groups/\">Find a group</a>', '<a href=\"/give/\">Give</a>' ) )\n);\nfront( $home );\nbp_page( 'Sermons', p( 'Recent sermons are at <a href=\"/category/sermons/\">/category/sermons/</a>.' ) . slot( 'podcast feed for sermons' ) );\nbp_page( 'Plan your visit', p( 'What to expect, how long the service lasts, what to wear, parking, children, accessibility, and who will greet you.' ) );\nbp_page( 'What we believe', p( 'Your beliefs in plain language, and your tradition or denomination.' ) );\nbp_page( 'Groups', p( 'Small groups, youth, children, and service in the community, with when and where they meet.' ) );\nbp_page( 'Events', p( 'Upcoming events.' ) . slot( 'event calendar' ) );\nbp_page( 'Give', p( 'Ways to give, and how gifts are used.' ) . slot( 'online giving form' ) );\nbp_page( 'Contact', p( 'Office hours, phone, email, and a pastoral care contact.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=faith-community\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

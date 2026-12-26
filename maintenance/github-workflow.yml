@@ -1,0 +1,101 @@
+# Guide maintenance. GitHub only runs it from .github/workflows/: see "Turning on the automation" in MAINTAINING.md.
+# What it does each week (and on demand):
+#   1. Refreshes version facts and rebuilds the manifest. Pure data, so it opens a PR you can merge quickly.
+#   2. Checks every link and every plugin's health. Failures open an issue.
+#   3. Watches dev notes, field guides, releases and Gutenberg. New items open an issue listing the files to review.
+#   4. Boots every Blueprint and the starter app on stable WordPress and on the beta/RC. Failures open an issue.
+# Nothing here publishes to wordpress.org. A person merges, then deploys.
+
+name: Guide maintenance
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  facts-and-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node maintenance/update-facts.mjs
+      - run: node maintenance/build.mjs
+      - name: Open a PR for data-only changes
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/facts
+          title: 'Update WordPress version facts'
+          body: 'Automatic: facts.json, manifest.json and llms-full.txt refreshed from api.wordpress.org. Data only, no guidance text changed.'
+          add-paths: |
+            guide/facts.json
+            guide/manifest.json
+            guide/llms-full.txt
+      - name: Links and plugin health
+        id: health
+        continue-on-error: true
+        run: |
+          # Run both even if the first fails, so the issue has both reports.
+          failed=0
+          node maintenance/check-links.mjs --external > links.txt 2>&1 || failed=1
+          node maintenance/check-plugins.mjs > plugins.txt 2>&1 || failed=1
+          exit $failed
+      - name: Open an issue if anything failed
+        if: steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo '## Links'; cat links.txt; echo; cat plugins.txt; } > issue.md
+          gh issue create --title "Guide health check failed $(date +%F)" --body-file issue.md
+
+  watch-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node maintenance/watch-feeds.mjs
+      - name: Open an issue for new WordPress changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f maintenance/state/update-report.md ]; then
+            gh issue create --title "WordPress changes to review $(date +%F)" --label guide-update --body-file maintenance/state/update-report.md
+          fi
+      - name: Save what has been seen
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/seen
+          title: 'Record watched items'
+          add-paths: maintenance/state/seen.json
+
+  blueprints:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wp: [latest, beta]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Boot every Blueprint and the starter app
+        id: boot
+        run: node maintenance/test-blueprints.mjs --wp=${{ matrix.wp }} > blueprints.txt 2>&1 || { cat blueprints.txt; exit 1; }
+      - name: Open an issue if anything failed
+        if: failure() && steps.boot.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # List the failures, or the end of the log if the script itself crashed.
+          { echo '```'; grep '^FAIL' blueprints.txt || tail -n 30 blueprints.txt; echo '```'; } > issue.md
+          gh issue create --title "Blueprint tests failed on WordPress ${{ matrix.wp }} $(date +%F)" --body-file issue.md

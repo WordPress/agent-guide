@@ -1,0 +1,39 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Family history",
+    "description": "Starter family history site: Person post type, Family branch taxonomy, sample people and a story, Home, People, Stories and About.",
+    "author": "wordpress-agent-guide"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "landingPage": "/",
+  "login": true,
+  "siteOptions": {
+    "blogname": "The Ellis Family",
+    "blogdescription": "Our people and stories",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/family-history-content-model.php",
+      "data": "<?php\n/**\n * Plugin Name: Family history content model (starter)\n * Description: Person post type and Family branch taxonomy. Move into a real plugin for production.\n */\nadd_action( 'init', function () {\n\tregister_post_type( 'person', array(\n\t\t'label'        => 'People',\n\t\t'public'       => true,\n\t\t'show_in_rest' => true,\n\t\t'has_archive'  => 'people',\n\t\t'menu_icon'    => 'dashicons-groups',\n\t\t'rewrite'      => array( 'slug' => 'person' ),\n\t\t'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'revisions' ),\n\t) );\n\tregister_taxonomy( 'family_branch', array( 'person', 'post' ), array(\n\t\t'label'        => 'Family branches',\n\t\t'hierarchical' => true,\n\t\t'show_in_rest' => true,\n\t\t'rewrite'      => array( 'slug' => 'branch' ),\n\t) );\n\tforeach ( array( 'birth_date', 'death_date', 'birthplace' ) as $key ) {\n\t\tregister_post_meta( 'person', $key, array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' ) );\n\t}\n} );\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\n\nwp_insert_term( 'Ellis family', 'family_branch' );\n$people = array(\n\tarray( 'Thomas Ellis (sample)', '1918-03-02', '1999-11-20', 'Leeds, England', 'Sample person. Replace with a real biography: work, homes, what people remember.' ),\n\tarray( 'Margaret Ellis (sample)', '1921-07-14', '2004-01-09', 'York, England', 'Sample person. Link to stories that mention her.' ),\n);\nforeach ( $people as $person ) {\n\t$id = wp_insert_post( array( 'post_type' => 'person', 'post_status' => 'publish', 'post_title' => $person[0], 'post_excerpt' => substr( $person[1], 0, 4 ) . '–' . substr( $person[2], 0, 4 ) . ', born in ' . $person[3], 'post_content' => p( $person[4] ) ) );\n\tupdate_post_meta( $id, 'birth_date', $person[1] );\n\tupdate_post_meta( $id, 'death_date', $person[2] );\n\tupdate_post_meta( $id, 'birthplace', $person[3] );\n\twp_set_object_terms( $id, 'Ellis family', 'family_branch' );\n}\n$story = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'How Thomas and Margaret met (sample story)', 'post_content' => p( 'Stories are ordinary posts. Tag each with a family branch and link to the people in it.' ) ) );\nwp_set_object_terms( $story, 'Ellis family', 'family_branch' );\n$home = bp_page( 'Home', h( 'The Ellis family history', 1 ) . p( 'People, stories and photos, kept together for the next generation.' ) );\nfront( $home );\nbp_page( 'People', \"<!-- wp:query {\\\"queryId\\\":2,\\\"query\\\":{\\\"perPage\\\":50,\\\"postType\\\":\\\"person\\\",\\\"order\\\":\\\"asc\\\",\\\"orderBy\\\":\\\"title\\\",\\\"inherit\\\":false}} -->\\n<div class=\\\"wp-block-query\\\"><!-- wp:post-template -->\\n<!-- wp:post-title {\\\"isLink\\\":true,\\\"level\\\":3} /-->\\n<!-- wp:post-excerpt /-->\\n<!-- /wp:post-template --></div>\\n<!-- /wp:query -->\\n\" );\nbp_page( 'Stories', \"<!-- wp:query {\\\"queryId\\\":3,\\\"query\\\":{\\\"perPage\\\":10,\\\"postType\\\":\\\"post\\\",\\\"order\\\":\\\"desc\\\",\\\"orderBy\\\":\\\"date\\\",\\\"inherit\\\":false}} -->\\n<div class=\\\"wp-block-query\\\"><!-- wp:post-template -->\\n<!-- wp:post-title {\\\"isLink\\\":true,\\\"level\\\":3} /-->\\n<!-- wp:post-excerpt /-->\\n<!-- /wp:post-template --></div>\\n<!-- /wp:query -->\\n\" );\nbp_page( 'About this project', p( 'Who maintains this site, how relatives can contribute, and how to ask for a correction. Living relatives are not published without consent.' ) );\nupdate_option( 'default_comment_status', 'closed' );\nflush_rewrite_rules();\n\n// Remove WordPress's default sample content.\n$sample = get_page_by_path( 'sample-page' );\nif ( $sample ) { wp_delete_post( $sample->ID, true ); }\nif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+      "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=family-history\">' . \"\\n\";\n} );\n"
+    }
+  ]
+}

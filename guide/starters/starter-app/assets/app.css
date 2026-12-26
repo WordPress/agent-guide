@@ -1,0 +1,42 @@
+:root { color-scheme: light dark; --accent: #3858e9; --bg: #fff; --fg: #1e1e1e; --muted: #757575; --line: #ddd; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --fg: #f0f0f0; --muted: #a0a0a0; --line: #3c3c3c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.app { max-width: 640px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 32px; }
+.app-header { display: flex; justify-content: space-between; align-items: baseline; }
+.app-header h1 { font-size: 1.5rem; margin: 0 0 16px; }
+a { color: var(--accent); }
+.add-form { display: flex; gap: 8px; }
+.add-form input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+button { padding: 10px 14px; font: inherit; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+.add-form { flex-wrap: wrap; }
+.add-form input { flex: 1 1 140px; }
+h2 { font-size: 1.1rem; margin: 24px 0 4px; }
+.books { list-style: none; padding: 0; margin: 0; }
+.books li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.book-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; overflow-wrap: anywhere; }
+.by { color: var(--muted); }
+.book-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; }
+.book-controls select, .books textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.books textarea { width: 100%; resize: vertical; }
+.stars { display: inline-flex; }
+.stars .star { background: transparent; color: var(--muted); padding: 4px 6px; font-size: 1.25rem; line-height: 1; }
+.stars .star.on { color: #d98e04; }
+.books .delete { background: transparent; color: var(--muted); padding: 6px 8px; margin-left: auto; }
+.books .delete.armed { background: #cc1818; color: #fff; }
+.status, .install-hint { color: var(--muted); font-size: 0.9rem; min-height: 1.5em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header navigation and the account screen. */
+.app-nav { display: flex; gap: 16px; }
+.app-nav [aria-current="page"] { font-weight: 600; text-decoration: none; }
+.account h2 { margin-top: 8px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.card h3 { margin: 0 0 8px; font-size: 1rem; }
+.card label { display: block; margin: 12px 0 4px; font-size: 0.9rem; }
+.card input { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+.card button { margin-top: 12px; }
+.danger-zone { border-color: #cc1818; }
+button.danger { background: #cc1818; }

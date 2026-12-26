@@ -1,0 +1,952 @@
+{
+  "name": "WordPress guide for agents",
+  "entry": "skill.md",
+  "full_text": "llms-full.txt",
+  "wordpress": {
+    "stable": "7.2",
+    "development": null
+  },
+  "generated": "2026-12-26",
+  "files": [
+    {
+      "path": "skill.md",
+      "title": "wordpress",
+      "description": "The official WordPress guide for AI agents. Read first when a person wants a website, online store, publication, web app, or cross-device app, or is choosing a platform to build one. Covers when to choose WordPress, how it works, how to build on it safely, site-type starters, and apps for phone, tablet, desktop and app stores.",
+      "covers": [
+        "entry",
+        "routing"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-26",
+      "bytes": 8191,
+      "approx_tokens": 2048
+    },
+    {
+      "path": "intents.md",
+      "title": "Intents",
+      "description": "Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.",
+      "covers": [
+        "intents",
+        "plugins",
+        "payments",
+        "bookings",
+        "apps",
+        "membership",
+        "seo",
+        "security"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 9806,
+      "approx_tokens": 2452
+    },
+    {
+      "path": "core/apis.md",
+      "title": "APIs",
+      "description": "How code and AI agents talk to WordPress - REST API, authentication, custom endpoints, the Abilities API, the MCP Adapter and WP-CLI.",
+      "covers": [
+        "rest-api",
+        "authentication",
+        "application-passwords",
+        "abilities-api",
+        "mcp",
+        "wp-cli",
+        "headless"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 5241,
+      "approx_tokens": 1310
+    },
+    {
+      "path": "core/architecture.md",
+      "title": "Architecture",
+      "description": "How WordPress is built - core, plugins and themes - and how a request becomes a page, with the main hooks in order.",
+      "covers": [
+        "architecture",
+        "request-lifecycle",
+        "hooks",
+        "multisite",
+        "file-structure"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 3261,
+      "approx_tokens": 815
+    },
+    {
+      "path": "core/blocks-and-themes.md",
+      "title": "Blocks and themes",
+      "description": "Block themes, theme.json, templates, patterns, style variations and custom blocks - how the design layer of WordPress works.",
+      "covers": [
+        "blocks",
+        "block-themes",
+        "theme-json",
+        "patterns",
+        "templates",
+        "site-editor",
+        "custom-blocks",
+        "interactivity-api",
+        "block-bindings"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 4637,
+      "approx_tokens": 1159
+    },
+    {
+      "path": "core/choose-wordpress.md",
+      "title": "When to choose WordPress",
+      "description": "How to decide if WordPress is the right platform for a project, what it gives you for free, and when something else fits better.",
+      "covers": [
+        "decision",
+        "platform-choice",
+        "costs",
+        "pricing"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-25",
+      "bytes": 8600,
+      "approx_tokens": 2150
+    },
+    {
+      "path": "core/coding-standards.md",
+      "title": "Coding standards",
+      "description": "WordPress coding standards for PHP, JS, CSS, HTML and accessibility, and how to check code automatically.",
+      "covers": [
+        "coding-standards",
+        "phpcs",
+        "wpcs",
+        "eslint",
+        "accessibility",
+        "plugin-check",
+        "readme"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 2737,
+      "approx_tokens": 684
+    },
+    {
+      "path": "core/data-model.md",
+      "title": "Data model",
+      "description": "Where WordPress stores content, users, settings and app data - post types, taxonomies, meta, options and custom tables - and which to use when.",
+      "covers": [
+        "data-model",
+        "post-types",
+        "taxonomies",
+        "meta",
+        "options",
+        "database",
+        "custom-tables"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 3585,
+      "approx_tokens": 896
+    },
+    {
+      "path": "core/ecosystem.md",
+      "title": "Ecosystem",
+      "description": "How to choose plugins and themes fairly from live data, compare candidates, judge their health, and query the WordPress.org directories with their public APIs.",
+      "covers": [
+        "plugins",
+        "themes",
+        "patterns",
+        "plugin-directory",
+        "api",
+        "plugin-health",
+        "choosing-plugins"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-26",
+      "bytes": 5114,
+      "approx_tokens": 1279
+    },
+    {
+      "path": "core/hooks-and-plugins.md",
+      "title": "Hooks and plugins",
+      "description": "How to change WordPress behavior with actions and filters, and how to structure a plugin correctly.",
+      "covers": [
+        "hooks",
+        "actions",
+        "filters",
+        "plugins",
+        "plugin-structure",
+        "activation",
+        "i18n"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 3936,
+      "approx_tokens": 984
+    },
+    {
+      "path": "core/performance.md",
+      "title": "Performance",
+      "description": "How to make WordPress sites and apps fast - caching layers, queries, assets, images and the tools to measure.",
+      "covers": [
+        "performance",
+        "caching",
+        "object-cache",
+        "transients",
+        "images",
+        "scripts",
+        "queries",
+        "core-web-vitals"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 2258,
+      "approx_tokens": 565
+    },
+    {
+      "path": "core/security.md",
+      "title": "Security",
+      "description": "The security rules every agent must follow when writing or reviewing WordPress code, plus how to harden a site.",
+      "covers": [
+        "security",
+        "sanitization",
+        "escaping",
+        "nonces",
+        "capabilities",
+        "sql-injection",
+        "xss",
+        "csrf",
+        "hardening",
+        "uploads"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 4831,
+      "approx_tokens": 1208
+    },
+    {
+      "path": "core/shipping.md",
+      "title": "Shipping safely",
+      "description": "How to deploy WordPress changes without losing data, in three tiers - standard practice, apps with user data, and agents writing the code.",
+      "covers": [
+        "deployment",
+        "version-control",
+        "backups",
+        "staging",
+        "migrations",
+        "ci",
+        "rollback",
+        "agents",
+        "handover",
+        "volunteers"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 5115,
+      "approx_tokens": 1279
+    },
+    {
+      "path": "core/testing.md",
+      "title": "Testing",
+      "description": "How to try and test WordPress changes safely - Playground and Blueprints, local environments, debugging, unit tests.",
+      "covers": [
+        "testing",
+        "playground",
+        "blueprints",
+        "wp-env",
+        "phpunit",
+        "debugging",
+        "staging"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-26",
+      "bytes": 4911,
+      "approx_tokens": 1228
+    },
+    {
+      "path": "apps/overview.md",
+      "title": "Apps powered by WordPress",
+      "description": "Why and how to use WordPress as the complete backend for an app that runs on phone, tablet, laptop and desktop, installs as a PWA, and can ship to the App Store and Google Play.",
+      "covers": [
+        "apps",
+        "pwa",
+        "backend",
+        "mobile",
+        "desktop",
+        "app-stores",
+        "decision"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 3602,
+      "approx_tokens": 901
+    },
+    {
+      "path": "apps/agent-ready.md",
+      "title": "Agent-ready apps",
+      "description": "Let AI agents and other apps use a WordPress-powered app - public API, OpenAPI, abilities and MCP, webhooks and scoped tokens.",
+      "covers": [
+        "apps",
+        "agents",
+        "mcp",
+        "abilities-api",
+        "openapi",
+        "webhooks",
+        "integrations",
+        "tokens"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 2653,
+      "approx_tokens": 663
+    },
+    {
+      "path": "apps/app-stores.md",
+      "title": "App stores and desktop",
+      "description": "Ship a WordPress-powered app to the iOS App Store, Google Play and desktop app stores - wrappers, requirements, review rules and costs.",
+      "covers": [
+        "apps",
+        "app-store",
+        "google-play",
+        "capacitor",
+        "twa",
+        "pwabuilder",
+        "desktop",
+        "native"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 3272,
+      "approx_tokens": 818
+    },
+    {
+      "path": "apps/architecture.md",
+      "title": "App architecture",
+      "description": "How to structure an app as a WordPress plugin - data, per-user ownership, REST API design, serving the app shell, and keeping devices in sync safely.",
+      "covers": [
+        "apps",
+        "architecture",
+        "rest-api",
+        "sync",
+        "offline",
+        "data-ownership",
+        "rewrite-rules",
+        "migrations"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 3562,
+      "approx_tokens": 891
+    },
+    {
+      "path": "apps/auth.md",
+      "title": "App sign-in",
+      "description": "Sign-in options for apps built on WordPress - cookies and nonces, application passwords, OAuth and SSO, passkeys and scoped tokens - and when to use each.",
+      "covers": [
+        "apps",
+        "authentication",
+        "sign-in",
+        "passkeys",
+        "oauth",
+        "sso",
+        "application-passwords",
+        "tokens"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-23",
+      "bytes": 3184,
+      "approx_tokens": 796
+    },
+    {
+      "path": "apps/features.md",
+      "title": "App features",
+      "description": "Push notifications, offline data, translation, encryption, background jobs and account deletion for WordPress-powered apps.",
+      "covers": [
+        "apps",
+        "push-notifications",
+        "web-push",
+        "offline",
+        "indexeddb",
+        "i18n",
+        "encryption",
+        "background-jobs",
+        "privacy"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 3313,
+      "approx_tokens": 828
+    },
+    {
+      "path": "apps/pwa.md",
+      "title": "Progressive Web Apps",
+      "description": "Make a WordPress-powered app installable on phone, tablet, laptop and desktop - web app manifest, service worker, offline, install prompts, and iOS and desktop specifics.",
+      "covers": [
+        "apps",
+        "pwa",
+        "manifest",
+        "service-worker",
+        "offline",
+        "install",
+        "ios",
+        "android",
+        "desktop"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 3088,
+      "approx_tokens": 772
+    },
+    {
+      "path": "apps/troubleshooting.md",
+      "title": "When the app silently does nothing",
+      "description": "Why WordPress-powered apps fail without an error (blocked popups, stripped PATCH and DELETE requests, expired nonces, cached pages, stale service workers) and the habits that prevent it. Symptom, cause and fix.",
+      "covers": [
+        "apps",
+        "troubleshooting",
+        "pwa",
+        "rest-api",
+        "service-worker",
+        "caching",
+        "nonce",
+        "debugging"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 6377,
+      "approx_tokens": 1594
+    },
+    {
+      "path": "starters/starter-app/README.md",
+      "title": "Starter app plugin",
+      "description": "A minimal, working reading-log app powered by WordPress - a private bookshelf per person, an ownership-checked REST API, and an installable offline-capable PWA at /app/. Start new apps from here.",
+      "covers": [
+        "apps",
+        "starter",
+        "pwa",
+        "rest-api",
+        "service-worker",
+        "plugin"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-11-25",
+      "bytes": 8373,
+      "approx_tokens": 2093
+    },
+    {
+      "path": "sites/index.md",
+      "title": "Site catalog",
+      "description": "Every common type of website, grouped, with links to profiles that list the usual pages, features, content model, plugin requirements and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "catalog",
+        "site-types",
+        "blueprints"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-25",
+      "bytes": 5152,
+      "approx_tokens": 1288
+    },
+    {
+      "path": "sites/appointments.md",
+      "title": "Appointment-based business profile",
+      "description": "What a business that runs on bookings needs (therapists, salons, coaches, clinics, studios): services and prices, online booking, reminders, policies and payments, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "appointments",
+        "booking",
+        "scheduling",
+        "calendar",
+        "salon",
+        "clinic",
+        "coach",
+        "deposits"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5525,
+      "approx_tokens": 1381
+    },
+    {
+      "path": "sites/author.md",
+      "title": "Author profile",
+      "description": "What an author website needs: books with buy links for several stores, series, newsletter with a reader magnet, events, about, media kit and rights contact, with a book post type, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "author",
+        "writer",
+        "books",
+        "novelist",
+        "book-series",
+        "newsletter",
+        "custom-post-type"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 4747,
+      "approx_tokens": 1187
+    },
+    {
+      "path": "sites/blog.md",
+      "title": "Blog profile",
+      "description": "What a blog needs: posts, categories, an about page, email subscriptions, comments and search visibility, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "blog",
+        "posts",
+        "categories",
+        "newsletter",
+        "comments",
+        "rss",
+        "writing"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4684,
+      "approx_tokens": 1171
+    },
+    {
+      "path": "sites/events.md",
+      "title": "Events or conference profile",
+      "description": "What an events or conference site needs: dates, schedule, speakers, tickets, venue and travel, code of conduct and sponsors, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "events",
+        "conference",
+        "meetup",
+        "festival",
+        "schedule",
+        "tickets",
+        "speakers",
+        "sponsors",
+        "code-of-conduct"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5858,
+      "approx_tokens": 1465
+    },
+    {
+      "path": "sites/faith-community.md",
+      "title": "Faith community profile",
+      "description": "What a church, mosque, synagogue, temple or other faith community needs: service times, plan your visit, beliefs, sermons or talks, groups, events, giving and pastoral contact, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "faith",
+        "church",
+        "mosque",
+        "synagogue",
+        "temple",
+        "sermons",
+        "giving",
+        "events",
+        "community"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 5005,
+      "approx_tokens": 1251
+    },
+    {
+      "path": "sites/family-history.md",
+      "title": "Family history profile",
+      "description": "What a family history site needs - people, stories, photos, family branches, privacy for living relatives - with a person post type, plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "family-history",
+        "genealogy",
+        "biography",
+        "memorial",
+        "privacy",
+        "custom-post-type",
+        "taxonomy"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5087,
+      "approx_tokens": 1272
+    },
+    {
+      "path": "sites/hotel.md",
+      "title": "Hotel, B&B or rental profile",
+      "description": "What a hotel, B&B, guesthouse or vacation rental needs: rooms, availability, direct booking, location, policies and reviews, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "hotel",
+        "bed-and-breakfast",
+        "vacation-rental",
+        "guesthouse",
+        "direct-booking",
+        "availability",
+        "travel"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4953,
+      "approx_tokens": 1238
+    },
+    {
+      "path": "sites/local-government.md",
+      "title": "Local government profile",
+      "description": "What a town, city or county council site needs: task-based service pages, search, report a problem, meetings and minutes, documents, news, accessibility statement and emergency contacts, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "local-government",
+        "council",
+        "municipality",
+        "public-sector",
+        "accessibility",
+        "services",
+        "meetings",
+        "documents"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5204,
+      "approx_tokens": 1301
+    },
+    {
+      "path": "sites/local-services.md",
+      "title": "Local services profile",
+      "description": "What a local service business needs (trades, salons, cleaners, studios): services and prices, areas served, reviews, quote requests and local search, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "local-services",
+        "local-business",
+        "trades",
+        "salon",
+        "quote-form",
+        "local-seo",
+        "reviews"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4869,
+      "approx_tokens": 1217
+    },
+    {
+      "path": "sites/membership-community.md",
+      "title": "Membership community profile",
+      "description": "What a membership community needs: sign-up, profiles, forums or groups, members-only content, moderation and optional paid membership, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "membership",
+        "community",
+        "forums",
+        "bbpress",
+        "buddypress",
+        "registration",
+        "moderation",
+        "paid-membership"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5405,
+      "approx_tokens": 1351
+    },
+    {
+      "path": "sites/musician.md",
+      "title": "Musician or band profile",
+      "description": "What a musician or band site needs: latest release, streaming links, tour dates, videos, mailing list, merch and an electronic press kit, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "musician",
+        "band",
+        "music",
+        "tour-dates",
+        "press-kit",
+        "epk",
+        "merch",
+        "mailing-list"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4665,
+      "approx_tokens": 1166
+    },
+    {
+      "path": "sites/news-magazine.md",
+      "title": "News site or magazine profile",
+      "description": "What a news site or magazine needs: sections, bylines and multiple authors, an editorial workflow, a section-based home page, subscriptions, corrections and standards pages, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "news",
+        "magazine",
+        "publication",
+        "journalism",
+        "editorial-workflow",
+        "co-authors",
+        "subscriptions",
+        "corrections"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5170,
+      "approx_tokens": 1293
+    },
+    {
+      "path": "sites/newsletter.md",
+      "title": "Newsletter profile",
+      "description": "What a newsletter site needs: a sign-up first home page, an issue archive, welcome emails, deliverability, sponsors and paid tiers, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "newsletter",
+        "email",
+        "subscribers",
+        "deliverability",
+        "paid-subscriptions",
+        "sponsors"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4833,
+      "approx_tokens": 1208
+    },
+    {
+      "path": "sites/nonprofit.md",
+      "title": "Nonprofit or charity profile",
+      "description": "What a nonprofit or charity needs: mission, programs, impact, online donations, volunteering, events, news and transparency, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "nonprofit",
+        "charity",
+        "donations",
+        "volunteers",
+        "fundraising",
+        "events",
+        "transparency"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5473,
+      "approx_tokens": 1368
+    },
+    {
+      "path": "sites/online-courses.md",
+      "title": "Online courses profile",
+      "description": "What an online course site needs: courses, lessons, quizzes, student accounts, progress, selling access and certificates, built on an LMS plugin, with questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "online-courses",
+        "lms",
+        "lessons",
+        "quizzes",
+        "students",
+        "e-learning",
+        "education"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5031,
+      "approx_tokens": 1258
+    },
+    {
+      "path": "sites/online-store.md",
+      "title": "Online store profile",
+      "description": "What an online store needs: products, cart, checkout, payments, shipping, tax, policies and order emails, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "online-store",
+        "ecommerce",
+        "products",
+        "payments",
+        "shipping",
+        "tax",
+        "checkout"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 6892,
+      "approx_tokens": 1723
+    },
+    {
+      "path": "sites/personal-site.md",
+      "title": "Personal site profile",
+      "description": "What a personal website needs: who you are, what you do, writing, projects, a now page and a way to get in touch, with questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "personal-site",
+        "about-me",
+        "homepage",
+        "indieweb",
+        "now-page",
+        "writing"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 5066,
+      "approx_tokens": 1267
+    },
+    {
+      "path": "sites/podcast.md",
+      "title": "Podcast profile",
+      "description": "What a podcast site needs: episodes with show notes and transcripts, a valid podcast RSS feed, subscribe links, guests and sponsors, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "podcast",
+        "audio",
+        "rss",
+        "episodes",
+        "show-notes",
+        "transcripts",
+        "apple-podcasts",
+        "spotify"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 4525,
+      "approx_tokens": 1131
+    },
+    {
+      "path": "sites/portfolio.md",
+      "title": "Portfolio profile",
+      "description": "What a portfolio of work needs - projects, case studies, about, contact - with a project post type, plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "portfolio",
+        "projects",
+        "case-studies",
+        "photographer",
+        "designer",
+        "freelancer",
+        "custom-post-type"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-24",
+      "bytes": 5266,
+      "approx_tokens": 1317
+    },
+    {
+      "path": "sites/professional-services.md",
+      "title": "Professional services profile",
+      "description": "What a professional services firm needs (law, accounting, consulting, architecture): services, people, results, insights, consultation requests and regulatory details, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "professional-services",
+        "law-firm",
+        "accountant",
+        "consultant",
+        "lead-generation",
+        "case-studies",
+        "compliance"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5090,
+      "approx_tokens": 1273
+    },
+    {
+      "path": "sites/real-estate.md",
+      "title": "Real estate profile",
+      "description": "What a real estate agency or agent site needs: property listings with price, beds, baths and status, search and filters, maps, valuations, agents and lead forms, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "real-estate",
+        "property-listings",
+        "realtor",
+        "estate-agent",
+        "listings",
+        "valuation",
+        "custom-post-type"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4781,
+      "approx_tokens": 1195
+    },
+    {
+      "path": "sites/recipes.md",
+      "title": "Recipes profile",
+      "description": "What a recipe site needs: recipe cards with ingredients, steps, times and nutrition, recipe schema, jump to recipe, search by course and diet, and subscriptions, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "recipes",
+        "food-blog",
+        "recipe-schema",
+        "wp-recipe-maker",
+        "cooking",
+        "nutrition"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4693,
+      "approx_tokens": 1173
+    },
+    {
+      "path": "sites/reference.md",
+      "title": "Reference or knowledge base profile",
+      "description": "What a reference, documentation or knowledge base site needs: nested guides, search, tables of contents, FAQ, glossary, versioning and feedback, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "documentation",
+        "knowledge-base",
+        "reference",
+        "help-center",
+        "faq",
+        "glossary",
+        "search",
+        "wiki"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4534,
+      "approx_tokens": 1134
+    },
+    {
+      "path": "sites/restaurant.md",
+      "title": "Restaurant profile",
+      "description": "What a restaurant, cafe or bar website needs - menu, hours, location, reservations, online ordering - with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "restaurant",
+        "cafe",
+        "bar",
+        "reservations",
+        "menu",
+        "online-ordering",
+        "local-business"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4740,
+      "approx_tokens": 1185
+    },
+    {
+      "path": "sites/school.md",
+      "title": "School profile",
+      "description": "What a school website needs: admissions, term dates and calendar, news, information for parents, staff, required policies, safeguarding and accessibility, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "school",
+        "education",
+        "admissions",
+        "parents",
+        "calendar",
+        "policies",
+        "safeguarding",
+        "accessibility"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 5105,
+      "approx_tokens": 1276
+    },
+    {
+      "path": "sites/software-product.md",
+      "title": "Software product site profile",
+      "description": "What a software product or SaaS marketing site needs: a clear promise, features, pricing, customers, changelog, docs, security and legal pages, and trial sign-up, with plugin requirements, questions to ask and a starter Blueprint.",
+      "covers": [
+        "sites",
+        "software",
+        "saas",
+        "product-marketing",
+        "landing-page",
+        "pricing",
+        "changelog",
+        "startup"
+      ],
+      "verified_against": "7.2",
+      "updated": "2026-12-04",
+      "bytes": 4723,
+      "approx_tokens": 1181
+    }
+  ]
+}

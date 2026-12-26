@@ -1,0 +1,39 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Author",
+    "description": "Starter author site: book post type with buy links, sample books, about, events, newsletter, news and rights contact pages.",
+    "author": "wordpress-agent-guide"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "landingPage": "/",
+  "login": true,
+  "siteOptions": {
+    "blogname": "Your Name",
+    "blogdescription": "Novelist",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/author-content-model.php",
+      "data": "<?php\n/**\n * Plugin Name: Author content model (starter)\n * Description: Book post type with series taxonomy and publication, ISBN and buy link fields. Move into a real plugin for production.\n */\nadd_action( 'init', function () {\n\tregister_post_type( 'book', array(\n\t\t'label'        => 'Books',\n\t\t'public'       => true,\n\t\t'show_in_rest' => true,\n\t\t'has_archive'  => true,\n\t\t'menu_icon'    => 'dashicons-book',\n\t\t'rewrite'      => array( 'slug' => 'books' ),\n\t\t'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),\n\t) );\n\tregister_taxonomy( 'book_series', 'book', array( 'label' => 'Series', 'hierarchical' => true, 'show_in_rest' => true, 'rewrite' => array( 'slug' => 'series' ) ) );\n\tforeach ( array( 'published', 'publisher', 'isbn', 'buy_link' ) as $key ) {\n\t\tregister_post_meta( 'book', $key, array( 'type' => 'string', 'single' => true, 'show_in_rest' => true, 'sanitize_callback' => 'sanitize_text_field' ) );\n\t}\n} );\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\nforeach ( array( array( 'The Harbor Light', '2025' ), array( 'Winter at the Lighthouse', '2027' ) ) as $b ) {\n\t$id = wp_insert_post( array( 'post_type' => 'book', 'post_status' => 'publish', 'post_title' => $b[0], 'post_excerpt' => 'The one-line hook from the back cover.',\n\t\t'post_content' => p( 'The blurb, a short excerpt, review quotes, and buy buttons for several stores and formats.' ) ) );\n\twp_set_object_terms( $id, 'Lighthouse novels', 'book_series' );\n\tupdate_post_meta( $id, 'published', $b[1] );\n\tupdate_post_meta( $id, 'buy_link', 'https://example.com/buy' );\n}\n$home = bp_page( 'Home',\n\th( 'Winter at the Lighthouse, coming 2027', 1 ) .\n\tp( 'The new novel from Your Name. Pre-order now.' ) .\n\tbtn( 'See all books', '/books/' ) .\n\tp( '<a href=\"/newsletter/\">Get a free short story when you join the newsletter</a>' )\n);\nfront( $home );\nbp_page( 'About', p( 'Author photo, a short and a long bio, and links to interviews.' ) );\nbp_page( 'Events', p( 'Readings, signings and festivals.' ) );\nbp_page( 'Newsletter', p( 'What subscribers get and how often.' ) . slot( 'newsletter sign-up form' ) );\nbp_page( 'Contact', p( 'Readers, events, and rights and permissions (agent contact).' ) );\nupdate_option( 'page_for_posts', bp_page( 'News', '' ) );\nflush_rewrite_rules();\n\nremove_samples();\n"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+      "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=author\">' . \"\\n\";\n} );\n"
+    }
+  ]
+}

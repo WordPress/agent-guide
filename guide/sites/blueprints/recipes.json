@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Recipes",
+        "description": "Starter recipe site: recipe posts in course and cuisine categories, a search-first home, about, subscribe and contact pages. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Kitchen",
+        "blogdescription": "Weeknight recipes that work",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\nforeach ( array( 'Breakfast', 'Dinner', 'Dessert', 'Vegetarian' ) as $cat ) { wp_insert_term( $cat, 'category' ); }\nforeach ( array( array( 'Sheet-pan chicken and vegetables', 'Dinner' ), array( 'Overnight oats three ways', 'Breakfast' ), array( 'One-bowl chocolate cake', 'Dessert' ) ) as $r ) {\n\t$id = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $r[0],\n\t\t'post_excerpt' => 'One line on why this recipe works.',\n\t\t'post_content' => p( 'A short introduction. Keep the story brief and put a \"Jump to recipe\" link at the top.' ) . h( 'Ingredients' ) . ul( array( 'Ingredient and amount', 'Ingredient and amount' ) ) . h( 'Method' ) . ul( array( 'Step one', 'Step two' ) ) . slot( 'recipe card with Recipe schema' ) ) );\n\twp_set_post_categories( $id, array( get_cat_ID( $r[1] ) ) );\n}\n$home = bp_page( 'Home',\n\th( 'Weeknight recipes that work', 1 ) .\n\tp( 'Tested recipes, 30 minutes or less, with everyday ingredients.' ) .\n\t'<!-- wp:search {\"label\":\"Find a recipe\",\"buttonText\":\"Search\"} /-->' . \"\\n\" .\n\th( 'Newest recipes' ) . '<!-- wp:latest-posts {\"postsToShow\":6,\"displayFeaturedImage\":true} /-->' . \"\\n\"\n);\nfront( $home );\nupdate_option( 'page_for_posts', bp_page( 'Recipes', '' ) );\nbp_page( 'About', p( 'Who cooks and tests these recipes.' ) );\nbp_page( 'Subscribe', p( 'New recipes by email.' ) . slot( 'newsletter sign-up form' ) );\nbp_page( 'Contact', p( 'Questions about a recipe, and brand partnership enquiries.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=recipes\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

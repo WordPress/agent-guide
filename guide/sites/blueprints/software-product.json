@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Software product site",
+    "description": "Starter product site: features, pricing, customers, changelog, blog, docs link, contact sales, and legal pages.",
+    "author": "wordpress-agent-guide"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "landingPage": "/",
+  "login": true,
+  "siteOptions": {
+    "blogname": "YourApp",
+    "blogdescription": "Scheduling that runs itself",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$home = bp_page( 'Home',\n\th( 'Scheduling that runs itself', 1 ) .\n\tp( 'YourApp books meetings, sends reminders and fills cancellations, so your team can get on with the work.' ) .\n\tbtn( 'Start free trial', '/pricing/' ) .\n\th( 'Why teams switch' ) . ul( array( 'Set up in 10 minutes', 'Works with Google and Outlook', 'Cuts no-shows by a third' ) ) .\n\th( 'Trusted by' ) . p( 'Customer logos (with permission) and one short testimonial.' )\n);\nfront( $home );\nbp_page( 'Features', h( 'Booking pages' ) . p( 'What it does and the problem it solves. One screenshot each.' ) . h( 'Reminders' ) . p( 'Same pattern.' ) . h( 'Integrations' ) . p( 'List them with logos.' ) );\nbp_page( 'Pricing', h( 'Starter' ) . p( 'Free for one person.' ) . h( 'Team' ) . p( '$12 per user per month.' ) . h( 'Enterprise' ) . p( 'Contact sales.' ) . p( 'Answer the top pricing questions here: trials, billing, cancellation.' ) );\nbp_page( 'Customers', p( 'Case studies with real numbers and named customers (with permission).' ) );\nbp_page( 'Changelog', h( gmdate( 'F Y' ) ) . ul( array( 'New: what shipped', 'Improved: what got better', 'Fixed: what was broken' ) ) );\nupdate_option( 'page_for_posts', bp_page( 'Blog', '' ) );\nbp_page( 'Contact sales', p( 'Short form: name, work email, company size, what you need.' ) );\nbp_page( 'Security', p( 'How customer data is stored and protected, compliance, and how to report a vulnerability.' ) );\nbp_page( 'Terms of service', p( 'Your terms.' ) );\n$privacy = (int) get_option( 'wp_page_for_privacy_policy' );\nif ( $privacy ) { wp_update_post( array( 'ID' => $privacy, 'post_status' => 'publish' ) ); }\n\nremove_samples();\n"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+      "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=software-product\">' . \"\\n\";\n} );\n"
+    }
+  ]
+}

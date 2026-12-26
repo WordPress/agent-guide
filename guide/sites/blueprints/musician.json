@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Musician or band",
+        "description": "Starter band site: latest release, tour dates, music, videos, about, mailing list and press kit pages. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Band",
+        "blogdescription": "New album out now",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$home = bp_page( 'Home',\n\th( 'New album out now', 1 ) .\n\tp( 'Listen on your favorite service, or buy it direct.' ) .\n\tbtn( 'Listen', '/music/' ) .\n\th( 'Next shows' ) . p( '<a href=\"/tour-dates/\">See all tour dates</a>' ) .\n\tp( '<a href=\"/mailing-list/\">Join the mailing list</a> for presales.' )\n);\nfront( $home );\nbp_page( 'Tour dates', ul( array( 'March 12, 2027: Live at The Example Hall, Your Town', 'April 20, 2027: Spring Festival, Another City' ) ) . slot( 'tour dates calendar' ) );\nbp_page( 'Music', p( 'Releases with cover art, streaming links and an embedded player for each.' ) );\nbp_page( 'Videos', p( 'Embed your videos.' ) );\nbp_page( 'About', p( 'The band story, members, influences.' ) );\nbp_page( 'Mailing list', p( 'Sign up for new music and presales. ' ) . slot( 'newsletter sign-up form' ) );\nbp_page( 'Press kit', p( 'Short and long bio, high-resolution photos, logos, tech rider, press quotes, and booking contact.' ) );\nbp_page( 'Contact', p( 'Booking, press and management contacts.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=musician\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

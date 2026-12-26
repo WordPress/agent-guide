@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Professional services",
+        "description": "Starter firm site: services, people, results, insights, and a consultation request page. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Firm",
+        "blogdescription": "Clear advice for growing businesses",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$form = slot( 'consultation request form' );\n$home = bp_page( 'Home',\n\th( 'Clear advice for growing businesses', 1 ) .\n\tp( 'Accounting, tax and advisory for companies with 5 to 200 people. Fixed fees agreed up front.' ) .\n\tbtn( 'Book a free consultation', '/contact/' ) .\n\th( 'How we help' ) . ul( array( 'Bookkeeping and accounts', 'Tax planning and returns', 'Advisory for growth and funding' ) ) .\n\th( 'Results' ) . p( '\"They found savings in the first month and explained every number.\" Client name, Company' )\n);\nfront( $home );\n$services = bp_page( 'Services', p( 'Each service you offer, who it is for, and how you charge.' ) );\nforeach ( array( 'Bookkeeping and accounts', 'Tax planning and returns', 'Advisory' ) as $s ) {\n\tbp_page( $s, p( 'Who this is for, what is included, how long it takes, and how fees work.' ) . btn( 'Talk to us', '/contact/' ), $services );\n}\nbp_page( 'Our people', p( 'Photo, role, qualifications and a short bio for each person. Clients hire people.' ) );\nbp_page( 'Results', p( 'Case studies: the client situation, what you did, and the outcome. Get written permission first.' ) );\nupdate_option( 'page_for_posts', bp_page( 'Insights', '' ) );\nwp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Five questions to ask before year end', 'post_content' => p( 'Useful articles show expertise and bring in search traffic. Add a short \"this is not advice\" note where needed.' ) ) );\nbp_page( 'Contact', p( '123 Example Street, Your Town · <a href=\"tel:+10000000000\">+1 000 000 0000</a>' ) . p( 'Tell us about your situation. We reply within one working day. Please do not send confidential documents through this form.' ) . $form );\nbp_page( 'Legal and regulatory', p( 'Registration or license numbers, regulator, professional insurance, complaints process and disclaimers.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=professional-services\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

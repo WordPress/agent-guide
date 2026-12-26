@@ -1,0 +1,5 @@
+node_modules/
+.env*
+maintenance/state/*
+!maintenance/state/seen.json
+.DS_Store

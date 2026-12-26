@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Personal site",
+    "description": "Starter personal site: home, about, now, writing, projects and contact.",
+    "author": "wordpress-agent-guide"
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "landingPage": "/",
+  "login": true,
+  "siteOptions": {
+    "blogname": "Your Name",
+    "blogdescription": "Writer, maker, curious person",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\nforeach ( array( 'A note on what I am working on', 'Something I learned this year' ) as $i => $t ) {\n\twp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $t, 'post_date' => gmdate( 'Y-m-d H:i:s', time() - ( 2 - $i ) * DAY_IN_SECONDS ), 'post_content' => p( 'Short posts are fine. Write in your own voice.' ) ) );\n}\n$home = bp_page( 'Home',\n\th( 'Hi, I am Your Name', 1 ) .\n\tp( 'One or two sentences on who you are and what you do. Link to the thing you most want people to see.' ) .\n\tbtn( 'About me', '/about/' ) .\n\th( 'Recent writing' ) .\n\t'<!-- wp:latest-posts {\"postsToShow\":3,\"displayPostDate\":true} /-->' . \"\\n\"\n);\nfront( $home );\nupdate_option( 'page_for_posts', bp_page( 'Writing', '' ) );\nbp_page( 'About', p( 'Your story, a photo, and what you care about. Write it in the first person.' ) );\nbp_page( 'Now', p( 'What you are focused on at the moment. Update it every few months and show the date.' ) . p( '<em>Updated ' . gmdate( 'F Y' ) . '.</em>' ) );\nbp_page( 'Projects', ul( array( 'Project one: one line and a link', 'Project two: one line and a link' ) ) );\nbp_page( 'Contact', p( 'The best way to reach you, and what you are open to (work, speaking, a coffee).' ) );\n\nremove_samples();\n"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+      "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=personal-site\">' . \"\\n\";\n} );\n"
+    }
+  ]
+}

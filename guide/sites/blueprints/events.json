@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Events or conference",
+        "description": "Starter event site: schedule with sample sessions, speakers, tickets, venue, code of conduct, sponsors and FAQ. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Conference",
+        "blogdescription": "One day of talks, May 2027",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$home = bp_page( 'Home',\n\th( 'One day of talks, May 14, 2027', 1 ) .\n\tp( 'Your Venue, Your Town. 300 attendees, 12 speakers, one track.' ) .\n\tbtn( 'Get tickets', '/tickets/' ) .\n\tp( '<a href=\"/schedule/\">See the schedule</a> · <a href=\"/speakers/\">Meet the speakers</a>' )\n);\nfront( $home );\nbp_page( 'Schedule', p( 'May 14, 2027. Times are in the venue time zone.' ) . ul( array( '9:00 Opening keynote', '10:00 Workshop: getting started', '16:00 Closing panel' ) ) . slot( 'event calendar' ) );\nbp_page( 'Speakers', p( 'Photo, name, role, talk title and a short bio for each speaker.' ) );\nbp_page( 'Tickets', p( 'Ticket types, prices, what is included, refund policy and when sales close.' ) . slot( 'tickets' ) );\nbp_page( 'Venue and travel', p( 'Address, map, accessibility, public transport, parking and nearby hotels.' ) );\nbp_page( 'Code of conduct', p( 'Expected behavior, how to report a problem, and who responds. Link it from every page.' ) );\nbp_page( 'Sponsors', p( 'Sponsor logos and a link to the sponsorship packages.' ) );\nbp_page( 'FAQ', h( 'Will talks be recorded?' ) . p( 'Answer here.' ) . h( 'Is there a student discount?' ) . p( 'Answer here.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=events\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

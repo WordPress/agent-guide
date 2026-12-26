@@ -1,0 +1,17 @@
+{
+  "_note": "Version facts. wordpress.* and php.minimum/mysql.minimum are refreshed automatically by maintenance/update-facts.mjs. 'recommended' values come from https://wordpress.org/about/requirements/ and are updated by hand.",
+  "checked": "2026-12-23",
+  "wordpress": {
+    "stable": "7.2",
+    "development": null
+  },
+  "php": {
+    "minimum": "7.4",
+    "recommended": "8.3"
+  },
+  "mysql": {
+    "minimum": "5.5.5",
+    "recommended": "MySQL 8.4+ or MariaDB 10.11+"
+  },
+  "https": "required for passkeys, service workers, push and application passwords"
+}

@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Local services",
+        "description": "Starter local services site: services with prices, areas served, reviews, about and a quote request page. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Business",
+        "blogdescription": "Reliable local service, fairly priced",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$form = p( 'Or call <a href=\"tel:+10000000000\">+1 000 000 0000</a>.' ) . slot( 'quote request form' );\n$home = bp_page( 'Home',\n\th( 'Reliable local service, fairly priced', 1 ) .\n\tp( 'Serving Your Town and nearby areas. Licensed and insured. Same-week appointments.' ) .\n\tbtn( 'Get a free quote', '/get-a-quote/' ) .\n\tp( '<a href=\"tel:+10000000000\">Or call +1 000 000 0000</a> (Mon–Fri 8:00–18:00)' ) .\n\th( 'What we do' ) . ul( array( 'Repairs', 'Installations', 'Maintenance plans' ) ) .\n\th( 'What customers say' ) . p( '\"On time, tidy, and the price matched the quote.\" Sam, Your Town' )\n);\nfront( $home );\n$services = bp_page( 'Services', p( 'Every service you offer, each with a short description and a starting price.' ) );\nforeach ( array( 'Repairs' => 'From $90 call-out, including the first hour.', 'Installations' => 'Fixed price after a free visit.', 'Maintenance plans' => 'From $15 a month. Priority booking.' ) as $title => $price ) {\n\tbp_page( $title, p( 'What is included, how long it takes, and what the customer needs to do first.' ) . p( '<strong>Price:</strong> ' . $price ) . btn( 'Get a quote', '/get-a-quote/' ), $services );\n}\nbp_page( 'Areas we serve', p( 'List the towns and neighborhoods you cover. Each named area helps local search.' ) . ul( array( 'Your Town', 'Northside', 'Riverside' ) ) );\nbp_page( 'Reviews', p( 'Real reviews with first names and towns, and a link to your Google Business Profile.' ) );\nbp_page( 'About', p( 'Who you are, how long you have been in business, licenses and insurance, and a team photo.' ) );\nbp_page( 'Get a quote', p( 'Tell us what you need and we will reply within one working day.' ) . $form );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=local-services\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

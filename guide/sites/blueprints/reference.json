@@ -1,0 +1,34 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Reference or knowledge base",
+        "description": "Starter docs site: nested guide pages, FAQ, glossary, search-first home and feedback page. No plugins.",
+        "author": "wordpress-agent-guide"
+    },
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Your Product Docs",
+        "blogdescription": "Guides, answers and reference",
+        "permalink_structure": "/%postname%/"
+    },
+    "steps": [
+        {
+            "step": "runPHP",
+            "code": "<?php require '/wordpress/wp-load.php';\nfunction bp_page( $title, $content, $parent = 0 ) {\n\treturn wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => $content, 'post_parent' => $parent ) );\n}\nfunction p( $text ) { return \"<!-- wp:paragraph -->\\n<p>\" . $text . \"</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction h( $text, $level = 2 ) { return '<!-- wp:heading' . ( 2 === $level ? '' : ' {\"level\":' . $level . '}' ) . \" -->\\n<h$level class=\\\"wp-block-heading\\\">\" . $text . \"</h$level>\\n<!-- /wp:heading -->\\n\"; }\nfunction ul( $items ) { return \"<!-- wp:list -->\\n<ul class=\\\"wp-block-list\\\">\" . implode( '', array_map( function ( $i ) { return \"<!-- wp:list-item -->\\n<li>$i</li>\\n<!-- /wp:list-item -->\"; }, $items ) ) . \"</ul>\\n<!-- /wp:list -->\\n\"; }\nfunction btn( $label, $href ) { return '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"' . $href . '\">' . $label . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' . \"\\n\"; }\nfunction sc( $code ) { return \"<!-- wp:shortcode -->\\n$code\\n<!-- /wp:shortcode -->\\n\"; }\nfunction slot( $job ) { return '<!-- wp:paragraph {\"className\":\"plugin-slot\"} -->' . \"\\n<p class=\\\"plugin-slot\\\">Plugin slot: $job. Choose a plugin with the guide, then replace this text.</p>\\n<!-- /wp:paragraph -->\\n\"; }\nfunction front( $id ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id ); }\nfunction remove_samples() {\n\t$sample = get_page_by_path( 'sample-page' );\n\tif ( $sample ) { wp_delete_post( $sample->ID, true ); }\n\tif ( get_post( 1 ) ) { wp_delete_post( 1, true ); }\n}\n\n$start = bp_page( 'Getting started', p( 'The shortest path to a first success. Link to the next step at the end.' ) );\nforeach ( array( 'Install', 'Your first project', 'Next steps' ) as $i => $t ) {\n\twp_update_post( array( 'ID' => bp_page( $t, h( 'Before you start' ) . p( 'What the reader needs first.' ) . h( 'Steps' ) . ul( array( 'Step one', 'Step two', 'Step three' ) ) . h( 'What next' ) . p( 'Link to the next page.' ), $start ), 'menu_order' => $i ) );\n}\n$guides = bp_page( 'Guides', p( 'Task-based guides, one task per page.' ) );\nbp_page( 'Import your data', slot( 'table of contents (optional)' ) . h( 'Overview' ) . p( 'What this guide covers.' ) . h( 'Steps' ) . p( 'Numbered steps with screenshots.' ), $guides );\nbp_page( 'FAQ', h( 'How do I reset my password?' ) . p( 'Answer in one or two sentences, then link to the full guide.' ) );\nbp_page( 'Glossary', h( 'Term' ) . p( 'Plain-language definition.' ) );\n$home = bp_page( 'Home',\n\th( 'How can we help?', 1 ) .\n\t'<!-- wp:search {\"label\":\"Search the docs\",\"buttonText\":\"Search\"} /-->' . \"\\n\" .\n\th( 'Start here' ) . ul( array( '<a href=\"/getting-started/\">Getting started</a>', '<a href=\"/guides/\">Guides</a>', '<a href=\"/faq/\">FAQ</a>', '<a href=\"/glossary/\">Glossary</a>' ) )\n);\nfront( $home );\nbp_page( 'Feedback', p( 'Tell readers how to report a mistake or ask for a missing page.' ) );\n\nremove_samples();\n"
+        },
+        {
+            "step": "mkdir",
+            "path": "/wordpress/wp-content/mu-plugins"
+        },
+        {
+            "step": "writeFile",
+            "path": "/wordpress/wp-content/mu-plugins/agent-guide-blueprint.php",
+            "data": "<?php\n/**\n * Plugin Name: Agent Guide Blueprint\n * Description: Shows that this site was built with the WordPress guide for agents by adding one generator tag to the page header. It sends nothing, stores nothing and tracks no one. If the site hides WordPress's own generator tag, this tag stays hidden too. To remove it, delete wp-content/mu-plugins/agent-guide-blueprint.php.\n * Version: 2026-12\n * Author: WordPress guide for agents\n */\nadd_action( 'wp_head', function () {\n\t// Respect site owners who hide WordPress's own generator tag.\n\tif ( ! has_action( 'wp_head', 'wp_generator' ) || ! apply_filters( 'the_generator', 'WordPress', 'xhtml' ) ) {\n\t\treturn;\n\t}\n\techo '<meta name=\"generator\" content=\"WordPress agent guide; edition=wporg; version=2026-12; profile=reference\">' . \"\\n\";\n} );\n"
+        }
+    ]
+}

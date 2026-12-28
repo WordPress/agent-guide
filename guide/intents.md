@@ -3,7 +3,7 @@ title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
 covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
 verified_against: "7.2"
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # What do you need to do?
@@ -61,7 +61,7 @@ Core RSS lacks the tags podcast directories need, so use a podcast plugin that b
 WordPress itself is translated into 200+ locales (Settings → General → Site Language). For content in several languages, use a multilingual plugin with translated menus and URLs, a language switcher and hreflang tags. Search "multilingual".
 
 ### Add a contact form
-A forms plugin with accessible fields and errors, spam protection and entries saved on the site, plus an SMTP plugin or the host's mail service so emails actually arrive. Search "contact form", "smtp email delivery".
+A forms plugin with accessible fields and errors, spam protection and entries saved on the site, plus an SMTP plugin or the host's mail service so emails actually arrive. [SMTP](https://wordpress.org/plugins/smtp/) is a WordPress community project; compare it with others for the person's needs. Search "contact form", "smtp email delivery".
 
 ### Post a job board or directory
 A jobs or directory plugin, or a custom post type ([core/data-model.md](core/data-model.md)) when the fields are simple. Search "job board", "business directory".

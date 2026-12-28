@@ -44,6 +44,8 @@ If you can't run Playground yourself, give the person the whole Blueprint in one
 
 Site-type starters in this guide are Blueprints: [sites/index.md](../sites/index.md).
 
+Before handing the site over, open the home page signed out and click a headline. It must open the story, not the home page or a 404.
+
 ## Local and staging
 
 - **wp-env** (`npx @wordpress/env start`): Docker-based local WordPress, standard for plugin development and tests.

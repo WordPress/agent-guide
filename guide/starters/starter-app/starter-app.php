@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Starter App
  * Description:       A minimal app powered by WordPress: a private reading log per person with its own account screen, a REST API, and an installable PWA at /app/.
- * Version:           0.3.1
+ * Version:           0.3.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 
 // VERSION also names the service worker cache (see assets/sw.js), so bumping it
 // makes every installed device drop its old cached files.
-const VERSION    = '0.3.1';
+const VERSION    = '0.3.2';
 const DB_VERSION = 2;
 const REST_NS    = 'starter-app/v1';
 const POST_TYPE  = 'starter_app_book';
@@ -289,23 +289,36 @@ function register_routes() {
 }
 
 /**
+ * Scopes a client-generated book UUID to its owner so two users submitting
+ * the same UUID never trigger wp_unique_post_slug() rewriting post_name.
+ *
+ * @param int    $user_id Owner user ID.
+ * @param string $id      Book UUID.
+ * @return string
+ */
+function book_slug( $user_id, $id ) {
+	return 'u' . (int) $user_id . '-' . $id;
+}
+
+/**
  * Finds one of the current user's books by its client-generated ID.
  *
  * @param string $id Book UUID.
  * @return \WP_Post|null
  */
 function find_own_book( $id ) {
-	$posts = get_posts(
+	$user_id = get_current_user_id();
+	$posts   = get_posts(
 		array(
-			'post_type'   => POST_TYPE,
-			'name'        => $id,
-			'author'      => get_current_user_id(),
-			'post_status' => 'publish',
-			'numberposts' => 1,
+			'post_type'     => POST_TYPE,
+			'post_name__in' => array( book_slug( $user_id, $id ), $id ),
+			'author'        => $user_id,
+			'post_status'   => 'publish',
+			'numberposts'   => 1,
 		)
 	);
 	// Double-check ownership: never trust the ID the client sent.
-	if ( empty( $posts ) || (int) $posts[0]->post_author !== get_current_user_id() ) {
+	if ( empty( $posts ) || (int) $posts[0]->post_author !== $user_id ) {
 		return null;
 	}
 	return $posts[0];
@@ -319,7 +332,7 @@ function find_own_book( $id ) {
  */
 function to_response( $post ) {
 	return array(
-		'id'         => $post->post_name,
+		'id'         => preg_replace( '/^u\d+-/', '', $post->post_name ),
 		'title'      => $post->post_title,
 		'author'     => (string) get_post_meta( $post->ID, '_starter_app_author', true ),
 		'status'     => clean_status( get_post_meta( $post->ID, '_starter_app_status', true ) ),
@@ -383,13 +396,14 @@ function create_book( $request ) {
 		return new \WP_Error( 'starter_app_bad_title', __( 'A title is required.', 'starter-app' ), array( 'status' => 400 ) );
 	}
 
+	$user_id = get_current_user_id();
 	$post_id = wp_insert_post(
 		array(
 			'post_type'   => POST_TYPE,
 			'post_status' => 'publish',
 			'post_title'  => $request['title'],
-			'post_name'   => $request['id'],
-			'post_author' => get_current_user_id(),
+			'post_name'   => book_slug( $user_id, $request['id'] ),
+			'post_author' => $user_id,
 		),
 		true
 	);

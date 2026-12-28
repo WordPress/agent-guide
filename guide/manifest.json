@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-26",
+  "generated": "2026-12-28",
   "files": [
     {
       "path": "skill.md",
@@ -177,9 +177,9 @@
         "i18n"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-23",
-      "bytes": 3936,
-      "approx_tokens": 984
+      "updated": "2026-12-28",
+      "bytes": 4065,
+      "approx_tokens": 1016
     },
     {
       "path": "core/performance.md",

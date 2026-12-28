@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-26. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2026-12-28. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -788,7 +788,7 @@ my-plugin/
 
 Go deeper: https://developer.wordpress.org/plugins/
 
-Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/)
+Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/) · [wp-plugin-directory-guidelines](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-directory-guidelines/)
 
 
 <!-- file: core/performance.md -->

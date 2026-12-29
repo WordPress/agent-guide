@@ -127,6 +127,7 @@ function register() {
 		'single'       => true,
 		'show_in_rest' => false,
 	);
+	register_post_meta( POST_TYPE, '_starter_app_id', $meta + array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ) );
 	register_post_meta( POST_TYPE, '_starter_app_author', $meta + array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ) );
 	register_post_meta( POST_TYPE, '_starter_app_status', $meta + array( 'type' => 'string', 'default' => 'want', 'sanitize_callback' => __NAMESPACE__ . '\\clean_status' ) );
 	register_post_meta( POST_TYPE, '_starter_app_rating', $meta + array( 'type' => 'integer', 'default' => 0, 'sanitize_callback' => __NAMESPACE__ . '\\clean_rating' ) );
@@ -289,39 +290,39 @@ function register_routes() {
 }
 
 /**
- * Scopes a client-generated book UUID to its owner so two users submitting
- * the same UUID never trigger wp_unique_post_slug() rewriting post_name.
- *
- * @param int    $user_id Owner user ID.
- * @param string $id      Book UUID.
- * @return string
- */
-function book_slug( $user_id, $id ) {
-	return 'u' . (int) $user_id . '-' . $id;
-}
-
-/**
  * Finds one of the current user's books by its client-generated ID.
+ *
+ * The ID lives in its own meta field. post_name can't hold it reliably, because
+ * WordPress keeps slugs unique across all users and adds "-2" to a repeat. Books
+ * saved before the field existed have the ID only in post_name, so that's the fallback.
  *
  * @param string $id Book UUID.
  * @return \WP_Post|null
  */
 function find_own_book( $id ) {
 	$user_id = get_current_user_id();
-	$posts   = get_posts(
+	$lookups = array(
 		array(
-			'post_type'     => POST_TYPE,
-			'post_name__in' => array( book_slug( $user_id, $id ), $id ),
-			'author'        => $user_id,
-			'post_status'   => 'publish',
-			'numberposts'   => 1,
-		)
+			'meta_key'   => '_starter_app_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Limited to one person's books.
+			'meta_value' => $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		),
+		array( 'name' => $id ),
 	);
-	// Double-check ownership: never trust the ID the client sent.
-	if ( empty( $posts ) || (int) $posts[0]->post_author !== $user_id ) {
-		return null;
+	foreach ( $lookups as $lookup ) {
+		$posts = get_posts(
+			$lookup + array(
+				'post_type'   => POST_TYPE,
+				'author'      => $user_id,
+				'post_status' => 'publish',
+				'numberposts' => 1,
+			)
+		);
+		// Double-check ownership: never trust the ID the client sent.
+		if ( ! empty( $posts ) && (int) $posts[0]->post_author === $user_id ) {
+			return $posts[0];
+		}
 	}
-	return $posts[0];
+	return null;
 }
 
 /**
@@ -331,8 +332,9 @@ function find_own_book( $id ) {
  * @return array
  */
 function to_response( $post ) {
+	$id = (string) get_post_meta( $post->ID, '_starter_app_id', true );
 	return array(
-		'id'         => preg_replace( '/^u\d+-/', '', $post->post_name ),
+		'id'         => '' !== $id ? $id : $post->post_name, // Older books have no ID field.
 		'title'      => $post->post_title,
 		'author'     => (string) get_post_meta( $post->ID, '_starter_app_author', true ),
 		'status'     => clean_status( get_post_meta( $post->ID, '_starter_app_status', true ) ),
@@ -396,14 +398,14 @@ function create_book( $request ) {
 		return new \WP_Error( 'starter_app_bad_title', __( 'A title is required.', 'starter-app' ), array( 'status' => 400 ) );
 	}
 
-	$user_id = get_current_user_id();
 	$post_id = wp_insert_post(
 		array(
 			'post_type'   => POST_TYPE,
 			'post_status' => 'publish',
 			'post_title'  => $request['title'],
-			'post_name'   => book_slug( $user_id, $request['id'] ),
-			'post_author' => $user_id,
+			'post_name'   => $request['id'],
+			'post_author' => get_current_user_id(),
+			'meta_input'  => array( '_starter_app_id' => $request['id'] ),
 		),
 		true
 	);

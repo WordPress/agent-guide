@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-26. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2026-12-29. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -207,6 +207,9 @@ Page caching on the host, image sizes, few plugins. [core/performance.md](core/p
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).
+
+### Handle privacy requests
+Core has a privacy policy page (Settings → Privacy) and tools to export or erase one person's data (Tools → Export Personal Data, Tools → Erase Personal Data). Plugins must add their own data to those tools, so check that the forms, commerce and newsletter plugins do. Core has no cookie consent banner. If the site needs one, search "cookie consent".
 
 ### Back it up
 Use the host's backups, or a backup plugin that stores copies off the server on a schedule. Test a restore. Search "backup restore".

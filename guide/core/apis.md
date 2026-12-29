@@ -3,7 +3,7 @@ title: APIs
 description: How code and AI agents talk to WordPress - REST API, authentication, custom endpoints, the Abilities API, the AI Client and Connectors, the MCP Adapter and WP-CLI.
 covers: [rest-api, authentication, application-passwords, abilities-api, ai-client, connectors, mcp, wp-cli, headless]
 verified_against: "7.2"
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # Talking to WordPress
@@ -112,8 +112,29 @@ if ( is_wp_error( $text ) ) {
 
 - **No provider is bundled in core.** Site owners install a provider plugin and add credentials under **Settings → Connectors** (providers may be paid services). Check `is_supported_for_text_generation()` before showing AI UI; without a configured provider it returns `false` and generation returns a `WP_Error`.
 - **Structured output:** pass a JSON Schema to `as_json_response( $schema )` before `generate_text()`, then decode the returned string with `json_decode()`.
-- **Tool calling:** `using_abilities()` (7.0) declares abilities to the model; it does not run them. Execute returned tool calls in a loop with `WP_AI_Client_Ability_Function_Resolver::execute_abilities()`.
+- **Tool calling:** `using_abilities()` (7.0) declares abilities to the model; it does not run them. Run the returned calls with a resolver created from the same short list (see below).
 - **Safety and cost:** call server-side only, gate every entry point with `current_user_can()`, rate-limit requests (the site owner pays per call), and treat model output as untrusted.
+- **Privacy:** prompts, and any tool results you send back, go to an outside AI provider. Send only what the task needs, and tell the site owner what is sent and to whom.
+
+Tool calling, with the abilities the model may run listed once:
+
+```php
+$allowed  = array( 'core/content-query' ); // In core since 7.2. List only what this feature needs.
+$resolver = new WP_AI_Client_Ability_Function_Resolver( ...$allowed );
+
+$result = wp_ai_client_prompt( $question )->using_abilities( ...$allowed )->generate_text_result();
+if ( is_wp_error( $result ) ) {
+	return $result;
+}
+
+$message = $result->toMessage();
+if ( $resolver->has_ability_calls( $message ) ) {
+	$tool_results = $resolver->execute_abilities( $message );
+	// Next turn: pass the whole message list (question, $message, $tool_results) to wp_ai_client_prompt(). Cap the turns.
+}
+```
+
+The resolver's list is the safety boundary: a call to any other ability returns an `ability_not_allowed` error instead of running. Allowed abilities still check the current user's permissions.
 
 Dev notes: [AI Client (7.0)](https://make.wordpress.org/core/2026/03/24/introducing-the-ai-client-in-wordpress-7-0/) · [Connectors API (7.0)](https://make.wordpress.org/core/2026/03/18/introducing-the-connectors-api-in-wordpress-7-0/)
 

@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "files": [
     {
       "path": "skill.md",
@@ -57,9 +57,9 @@
         "headless"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-27",
-      "bytes": 9239,
-      "approx_tokens": 2310
+      "updated": "2026-12-29",
+      "bytes": 10248,
+      "approx_tokens": 2562
     },
     {
       "path": "core/architecture.md",

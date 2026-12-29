@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-26",
+  "generated": "2026-12-29",
   "files": [
     {
       "path": "skill.md",
@@ -196,9 +196,9 @@
         "core-web-vitals"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 2258,
-      "approx_tokens": 565
+      "updated": "2026-12-29",
+      "bytes": 2425,
+      "approx_tokens": 606
     },
     {
       "path": "core/security.md",
@@ -390,9 +390,9 @@
         "desktop"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 3088,
-      "approx_tokens": 772
+      "updated": "2026-12-29",
+      "bytes": 3055,
+      "approx_tokens": 764
     },
     {
       "path": "apps/troubleshooting.md",

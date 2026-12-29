@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-26. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2026-12-29. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -801,7 +801,7 @@ Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-sk
 2. **A persistent object cache** (Redis or Memcached) for logged-in users, stores and apps. Speeds up repeated database lookups.
 3. **Fewer, better plugins.** Each active plugin adds code to every request. Measure with [Query Monitor](https://wordpress.org/plugins/query-monitor/).
 4. **Right-sized images.** Core generates multiple sizes, `srcset` and lazy loading automatically. Upload sensible originals. WebP and AVIF are supported.
-5. **A lean block theme.** Block themes load styles only for blocks on the page.
+5. **A lean theme.** WordPress loads core block styles only for blocks on the page, in block themes and, since 6.9, in classic themes too.
 
 ## Code rules
 
@@ -815,9 +815,9 @@ Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-sk
 
 ## Measure
 
-- Core Web Vitals: PageSpeed Insights or the browser's Lighthouse.
+- Core Web Vitals: PageSpeed Insights shows real-user data if the page has enough traffic. Lighthouse is a lab test: it measures LCP and CLS, but not INP.
 - Site Health (Tools → Site Health) flags common problems.
-- [Performance Lab](https://wordpress.org/plugins/performance-lab/) ships upcoming core performance features as modules to try early.
+- [Performance Lab](https://wordpress.org/plugins/performance-lab/) helps you find and install upcoming core performance features, each as its own plugin.
 
 Go deeper: https://make.wordpress.org/performance/ · https://developer.wordpress.org/advanced-administration/performance/optimization/
 
@@ -1351,7 +1351,7 @@ Serve it with `Content-Type: application/manifest+json`. Add `<link rel="apple-t
 
 ## Checks
 
-Chrome DevTools → Application panel shows manifest errors, service worker state and installability. Lighthouse reports PWA problems.
+Chrome DevTools → Application panel shows manifest errors, service worker state and installability.
 
 Go deeper: https://web.dev/explore/progressive-web-apps
 

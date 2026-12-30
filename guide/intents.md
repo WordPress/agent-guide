@@ -3,7 +3,7 @@ title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
 covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
 verified_against: "7.2"
-updated: 2026-12-24
+updated: 2026-12-30
 ---
 
 # What do you need to do?
@@ -121,7 +121,7 @@ Use the host's backups, or a backup plugin that stores copies off the server on 
 An analytics plugin or service with privacy-friendly settings, and consent where the law requires it. Search "analytics".
 
 ### Redirect old URLs
-A redirect plugin with permanent (301) redirects and a 404 log, or redirects at the host. Search "redirect".
+A redirect plugin with permanent (301) redirects, or redirects at the host. To find old URLs, use the old sitemap, server logs, Search Console or a 404 log. Search "redirect".
 
 ### Make it accessible
 Use core blocks and a theme tagged "accessibility-ready". Add alt text, keep heading order, check color contrast. Avoid overlay plugins that claim to make a site compliant. https://make.wordpress.org/accessibility/handbook/

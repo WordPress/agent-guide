@@ -3,7 +3,7 @@ title: News site or magazine profile
 description: "What a news site or magazine needs: sections, bylines and multiple authors, an editorial workflow, a section-based home page, subscriptions, corrections and standards pages, with plugin requirements, questions to ask and a starter Blueprint."
 covers: [sites, news, magazine, publication, journalism, editorial-workflow, co-authors, subscriptions, corrections]
 verified_against: "7.2"
-updated: 2026-12-04
+updated: 2026-12-30
 ---
 
 # News site or magazine
@@ -55,7 +55,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Multiple bylines and guest authors | Several authors per story, guest authors without logins, author archives and feeds | | "co-authors", "multiple authors" |
 | Editorial workflow | Custom statuses, an editorial calendar, notes between editors | | "editorial calendar", "editorial workflow" |
 | Newsletter and paid subscriptions | Double opt-in, unsubscribe, paid tiers if needed, export | Fees, sending cost ([newsletter.md](newsletter.md)) | "newsletter", "paid subscriptions" |
-| Search listing (if core isn't enough) | Titles and descriptions, a news sitemap and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | A news sitemap, duplicate markup with the theme, which features are paid | "seo", "schema" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 
 ## Common mistakes

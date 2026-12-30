@@ -3,7 +3,7 @@ title: Software product site profile
 description: "What a software product or SaaS marketing site needs: a clear promise, features, pricing, customers, changelog, docs, security and legal pages, and trial sign-up, with plugin requirements, questions to ask and a starter Blueprint."
 covers: [sites, software, saas, product-marketing, landing-page, pricing, changelog, startup]
 verified_against: "7.2"
-updated: 2026-12-04
+updated: 2026-12-30
 ---
 
 # Software product site
@@ -57,7 +57,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Selling downloads and licenses | Downloads, license keys, renewals, refunds, export ([online-store.md](online-store.md)) | Fees, outside account needed | "software licensing", "digital downloads" |
 | Analytics | Page views and sources, privacy-friendly settings, consent where the law requires it | Data kept on the site or sent to a service | "analytics", "statistics" |
 | Search listing (if core isn't enough) | Titles and descriptions, SoftwareApplication schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
-| Redirects for old URLs | Permanent (301) redirects, a log of 404s, import and export | | "redirect" |
+| Redirects for old URLs | Permanent (301) redirects, import and export | A log of 404s | "redirect" |
 
 ## Common mistakes
 

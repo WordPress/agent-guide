@@ -3,7 +3,7 @@ title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
 covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
 verified_against: "7.2"
-updated: 2026-12-24
+updated: 2026-12-30
 ---
 
 # What do you need to do?
@@ -109,7 +109,7 @@ Expose site actions with the Abilities API and serve them over MCP with the MCP 
 Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settings → Permalinks to "Post name". For meta descriptions, schema and social previews, use an SEO plugin. Search "seo", "schema".
 
 ### Make it fast
-Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).
+Page caching first. Tools → Site Health says if the site already has it. If the host doesn't include it, add one page caching plugin, never two. Must have: logged-in users, carts and checkout are never cached, and a page is cleared when its content changes. Search "page cache". Then image sizes and few plugins. [core/performance.md](core/performance.md).
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).

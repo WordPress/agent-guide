@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-26. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2026-12-30. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -203,7 +203,7 @@ Expose site actions with the Abilities API and serve them over MCP with the MCP 
 Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settings → Permalinks to "Post name". For meta descriptions, schema and social previews, use an SEO plugin. Search "seo", "schema".
 
 ### Make it fast
-Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).
+Page caching first. Tools → Site Health says if the site already has it. If the host doesn't include it, add one page caching plugin, never two. Must have: logged-in users, carts and checkout are never cached, and a page is cleared when its content changes. Search "page cache". Then image sizes and few plugins. [core/performance.md](core/performance.md).
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).
@@ -350,7 +350,7 @@ One install, many sites sharing users and code. Enable with `WP_ALLOW_MULTISITE`
 
 ## Scheduled tasks
 
-WP-Cron runs scheduled events when pages load. On busy or app sites, disable it (`DISABLE_WP_CRON`) and call `wp-cron.php` from a real server cron. For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
+WP-Cron runs scheduled events when WordPress builds a page, so pages served from a cache usually don't trigger it. On busy, app or mostly cached sites, disable it (`DISABLE_WP_CRON`) and call `wp-cron.php` from a real server cron. For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
 
 Go deeper: https://developer.wordpress.org/advanced-administration/
 

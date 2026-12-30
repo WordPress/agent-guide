@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-26",
+  "generated": "2026-12-30",
   "files": [
     {
       "path": "skill.md",
@@ -36,9 +36,9 @@
         "security"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-24",
-      "bytes": 9806,
-      "approx_tokens": 2452
+      "updated": "2026-12-30",
+      "bytes": 10069,
+      "approx_tokens": 2517
     },
     {
       "path": "core/apis.md",
@@ -70,9 +70,9 @@
         "file-structure"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 3261,
-      "approx_tokens": 815
+      "updated": "2026-12-30",
+      "bytes": 3344,
+      "approx_tokens": 836
     },
     {
       "path": "core/blocks-and-themes.md",

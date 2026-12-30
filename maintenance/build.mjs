@@ -1,7 +1,7 @@
 // Builds guide/manifest.json and guide/llms-full.txt, and enforces size and metadata rules.
 // Usage: node maintenance/build.mjs        (exit code 1 if any rule fails)
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { GUIDE, guideFiles, readDoc } from './lib.mjs';
 
 const LIMITS = { 'skill.md': 8 * 1024, default: 16 * 1024 }; // bytes. ~2k and ~4k tokens.
@@ -58,10 +58,20 @@ const manifest = {
 };
 writeFileSync( join( GUIDE, 'manifest.json' ), JSON.stringify( manifest, null, 2 ) + '\n' );
 
+// Links to files that aren't in the full text get a full URL, so an agent that can't browse can still share them.
+const RAW = 'https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/';
+const included = new Set( files.map( ( f ) => f.path ) );
+const linkFiles = ( f ) =>
+	f.body.replace( /\]\(([^)\s#]+)(#[^)\s]*)?\)/g, ( match, target, anchor = '' ) => {
+		if ( /^([a-z]+:|\/)/i.test( target ) ) return match;
+		const resolved = posix.normalize( posix.join( posix.dirname( f.path ), target ) );
+		return included.has( resolved ) ? match : `](${ RAW }${ resolved }${ anchor })`;
+	} );
+
 const full = [
 	'# WordPress guide for agents (full text)',
-	`Generated ${ manifest.generated }. WordPress stable ${ facts.wordpress.stable }. Each section below is one file of the guide; links are relative to the guide root.`,
-	...files.map( ( f ) => `\n\n<!-- file: ${ f.path } -->\n\n${ f.body.trim() }` ),
+	`Generated ${ manifest.generated }. WordPress stable ${ facts.wordpress.stable }. Each section below is one file of the guide; links are relative to the file named above the section.`,
+	...files.map( ( f ) => `\n\n<!-- file: ${ f.path } -->\n\n${ linkFiles( f ).trim() }` ),
 ].join( '\n' );
 writeFileSync( join( GUIDE, 'llms-full.txt' ), full + '\n' );
 

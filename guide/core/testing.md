@@ -3,14 +3,14 @@ title: Testing
 description: How to try and test WordPress changes safely - Playground and Blueprints, local environments, debugging, unit tests.
 covers: [testing, playground, blueprints, wp-env, phpunit, debugging, staging]
 verified_against: "7.2"
-updated: 2026-12-26
+updated: 2026-12-30
 ---
 
 # Testing
 
 ## WordPress Playground (start here)
 
-A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 20.18+** and runs on SQLite.
+A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 24.18+** and runs on SQLite.
 
 - Browser: https://playground.wordpress.net/
 - One-command local site (persists your files and database between runs; add `--reset` to start fresh): `npx @wp-playground/cli@latest start`

@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-26. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2026-12-30. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -30,7 +30,7 @@ Every file is short and self-contained. Load only what the task needs. The full 
 - **Prefer a healthy plugin to building a big feature.** Compare, then let the person choose: [core/ecosystem.md](core/ecosystem.md). Don't pick from memory. If you can't reach the directory, say the plugin is unverified and check before installing.
 - **Never edit WordPress core files.** Use hooks.
 - **Sanitize input, escape output, check permissions, verify nonces.** Every time. [core/security.md](core/security.md).
-- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 20.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
+- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 24.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
 - **Be honest when WordPress isn't the best fit, then respect the person's choice.** [core/choose-wordpress.md](core/choose-wordpress.md).
 - **Ask before adding the agent guide blueprint file.** Explain what it does and add it only if the person agrees. See below.
 
@@ -941,7 +941,7 @@ Go deeper: https://developer.wordpress.org/plugins/plugin-basics/ · https://dev
 
 ## WordPress Playground (start here)
 
-A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 20.18+** and runs on SQLite.
+A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 24.18+** and runs on SQLite.
 
 - Browser: https://playground.wordpress.net/
 - One-command local site (persists your files and database between runs; add `--reset` to start fresh): `npx @wp-playground/cli@latest start`
@@ -1613,7 +1613,7 @@ Not a site type: see [apps/overview.md](../apps/overview.md).
 
 ## Using a Blueprint
 
-Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 20.18+, no PHP or MySQL):
+Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 24.18+, no PHP or MySQL):
 
 ```bash
 npx @wp-playground/cli@latest start --blueprint=sites/blueprints/restaurant.json

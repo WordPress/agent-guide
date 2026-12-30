@@ -1,6 +1,6 @@
 # Maintaining the guide
 
-How to update, extend and check the WordPress guide for agents. Everything here needs only Node.js 20.18 or newer and an internet connection.
+How to update, extend and check the WordPress guide for agents. Everything here needs only Node.js 24.18 or newer and an internet connection.
 
 ## The checks
 

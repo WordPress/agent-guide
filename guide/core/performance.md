@@ -3,7 +3,7 @@ title: Performance
 description: How to make WordPress sites and apps fast - caching layers, queries, assets, images and the tools to measure.
 covers: [performance, caching, object-cache, transients, images, scripts, queries, core-web-vitals]
 verified_against: "7.2"
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # Performance
@@ -14,7 +14,7 @@ updated: 2026-11-25
 2. **A persistent object cache** (Redis or Memcached) for logged-in users, stores and apps. Speeds up repeated database lookups.
 3. **Fewer, better plugins.** Each active plugin adds code to every request. Measure with [Query Monitor](https://wordpress.org/plugins/query-monitor/).
 4. **Right-sized images.** Core generates multiple sizes, `srcset` and lazy loading automatically. Upload sensible originals. WebP and AVIF are supported.
-5. **A lean block theme.** Block themes load styles only for blocks on the page.
+5. **A lean theme.** WordPress loads core block styles only for blocks on the page, in block themes and, since 6.9, in classic themes too.
 
 ## Code rules
 
@@ -28,9 +28,9 @@ updated: 2026-11-25
 
 ## Measure
 
-- Core Web Vitals: PageSpeed Insights or the browser's Lighthouse.
+- Core Web Vitals: PageSpeed Insights shows real-user data if the page has enough traffic. Lighthouse is a lab test: it measures LCP and CLS, but not INP.
 - Site Health (Tools → Site Health) flags common problems.
-- [Performance Lab](https://wordpress.org/plugins/performance-lab/) ships upcoming core performance features as modules to try early.
+- [Performance Lab](https://wordpress.org/plugins/performance-lab/) helps you find and install upcoming core performance features, each as its own plugin.
 
 Go deeper: https://make.wordpress.org/performance/ · https://developer.wordpress.org/advanced-administration/performance/optimization/
 

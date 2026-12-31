@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-28",
+  "generated": "2026-12-31",
   "files": [
     {
       "path": "skill.md",
@@ -33,30 +33,33 @@
         "apps",
         "membership",
         "seo",
-        "security"
+        "security",
+        "ai-client"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-24",
-      "bytes": 9806,
-      "approx_tokens": 2452
+      "updated": "2026-12-27",
+      "bytes": 10328,
+      "approx_tokens": 2582
     },
     {
       "path": "core/apis.md",
       "title": "APIs",
-      "description": "How code and AI agents talk to WordPress - REST API, authentication, custom endpoints, the Abilities API, the MCP Adapter and WP-CLI.",
+      "description": "How code and AI agents talk to WordPress - REST API, authentication, custom endpoints, the Abilities API, the AI Client and Connectors, the MCP Adapter and WP-CLI.",
       "covers": [
         "rest-api",
         "authentication",
         "application-passwords",
         "abilities-api",
+        "ai-client",
+        "connectors",
         "mcp",
         "wp-cli",
         "headless"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-23",
-      "bytes": 5241,
-      "approx_tokens": 1310
+      "updated": "2026-12-29",
+      "bytes": 10248,
+      "approx_tokens": 2562
     },
     {
       "path": "core/architecture.md",
@@ -196,9 +199,9 @@
         "core-web-vitals"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 2258,
-      "approx_tokens": 565
+      "updated": "2026-12-29",
+      "bytes": 2425,
+      "approx_tokens": 606
     },
     {
       "path": "core/security.md",
@@ -256,9 +259,9 @@
         "staging"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-26",
-      "bytes": 4911,
-      "approx_tokens": 1228
+      "updated": "2026-12-28",
+      "bytes": 5233,
+      "approx_tokens": 1308
     },
     {
       "path": "apps/overview.md",
@@ -293,9 +296,9 @@
         "tokens"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-23",
-      "bytes": 2653,
-      "approx_tokens": 663
+      "updated": "2026-12-27",
+      "bytes": 3202,
+      "approx_tokens": 801
     },
     {
       "path": "apps/app-stores.md",
@@ -390,9 +393,9 @@
         "desktop"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 3088,
-      "approx_tokens": 772
+      "updated": "2026-12-29",
+      "bytes": 3055,
+      "approx_tokens": 764
     },
     {
       "path": "apps/troubleshooting.md",
@@ -409,9 +412,9 @@
         "debugging"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 6377,
-      "approx_tokens": 1594
+      "updated": "2026-12-29",
+      "bytes": 6394,
+      "approx_tokens": 1599
     },
     {
       "path": "starters/starter-app/README.md",
@@ -829,9 +832,9 @@
         "compliance"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 5090,
-      "approx_tokens": 1273
+      "updated": "2026-12-29",
+      "bytes": 5145,
+      "approx_tokens": 1286
     },
     {
       "path": "sites/real-estate.md",
@@ -866,9 +869,9 @@
         "nutrition"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 4693,
-      "approx_tokens": 1173
+      "updated": "2026-12-29",
+      "bytes": 4679,
+      "approx_tokens": 1170
     },
     {
       "path": "sites/reference.md",
@@ -886,9 +889,9 @@
         "wiki"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 4534,
-      "approx_tokens": 1134
+      "updated": "2026-12-29",
+      "bytes": 4526,
+      "approx_tokens": 1132
     },
     {
       "path": "sites/restaurant.md",

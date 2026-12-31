@@ -3,7 +3,7 @@ title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
 covers: [intents, plugins, payments, bookings, apps, membership, seo, security, ai-client]
 verified_against: "7.2"
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # What do you need to do?
@@ -118,7 +118,7 @@ Page caching on the host, image sizes, few plugins. [core/performance.md](core/p
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).
 
 ### Handle privacy requests
-Core has a privacy policy page (Settings → Privacy) and tools to export or erase one person's data (Tools → Export Personal Data, Tools → Erase Personal Data). Plugins must add their own data to those tools, so check that the forms, commerce and newsletter plugins do. Core has no cookie consent banner. If the site needs one, search "cookie consent".
+Core has a privacy policy page (Settings → Privacy) and tools to export or erase one person's data (Tools → Export Personal Data, Tools → Erase Personal Data). In core, erasing only anonymizes the person's comments. It can't be undone, and it doesn't delete their user account, which is a separate step. Plugin data is included only if the plugin registers it with those tools, so check that the forms, commerce and newsletter plugins do. Core has no cookie consent banner. If the site needs one, search "cookie consent". Building a plugin: [apps/features.md](apps/features.md).
 
 ### Back it up
 Use the host's backups, or a backup plugin that stores copies off the server on a schedule. Test a restore. Search "backup restore".

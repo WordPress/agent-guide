@@ -3,7 +3,7 @@ title: Progressive Web Apps
 description: Make a WordPress-powered app installable on phone, tablet, laptop and desktop - web app manifest, service worker, offline, install prompts, and iOS and desktop specifics.
 covers: [apps, pwa, manifest, service-worker, offline, install, ios, android, desktop]
 verified_against: "7.2"
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # Installable on every device (PWA)
@@ -62,6 +62,6 @@ Serve it with `Content-Type: application/manifest+json`. Add `<link rel="apple-t
 
 ## Checks
 
-Chrome DevTools → Application panel shows manifest errors, service worker state and installability. Lighthouse reports PWA problems.
+Chrome DevTools → Application panel shows manifest errors, service worker state and installability.
 
 Go deeper: https://web.dev/explore/progressive-web-apps

@@ -3,7 +3,7 @@ title: When the app silently does nothing
 description: Why WordPress-powered apps fail without an error (blocked popups, stripped PATCH and DELETE requests, expired nonces, cached pages, stale service workers) and the habits that prevent it. Symptom, cause and fix.
 covers: [apps, troubleshooting, pwa, rest-api, service-worker, caching, nonce, debugging]
 verified_against: "7.2"
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # When the app silently does nothing
@@ -12,7 +12,7 @@ The worst bugs in a web app give no error. The person taps a button, nothing hap
 
 ## Five habits that prevent most of them
 
-1. **Never use `alert()`, `confirm()` or `prompt()`.** Sandboxed frames (embeds, previews, WordPress Playground) block them. People can tick "don't let this site show dialogs". Some app wrappers don't support them. A blocked `confirm()` returns `false`, so the action silently never happens. Confirm inside the page instead, with a two-tap button, an undo message or a `<dialog>` element.
+1. **Never use `alert()`, `confirm()` or `prompt()`.** Sandboxed frames (some embeds and previews) block them unless they set `allow-modals`. People can tick "don't let this site show dialogs". Some app wrappers don't support them. A blocked `confirm()` returns `false`, so the action silently never happens. Confirm inside the page instead, with a two-tap button, an undo message or a `<dialog>` element.
 2. **Send PATCH and DELETE as POST with `X-HTTP-Method-Override`.** Some hosts, firewalls and proxies block these methods or drop their body. WordPress reads the header and routes the request correctly. `@wordpress/api-fetch` can do this for you.
 3. **Show every failure, with the server's message.** On any non-2xx response, show WordPress's own reason: `data.params` holds the per-field reason for invalid fields, `message` the general one (for example, "rating must be between 0 (inclusive) and 5 (inclusive)"). Never swallow an error, and never label every failure "check your connection".
 4. **Render from the server's response, not from what you sent.** After a save, redraw from the returned record. If the server ignored a field, the person sees it immediately instead of thinking it saved.

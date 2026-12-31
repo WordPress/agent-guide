@@ -1,9 +1,9 @@
 ---
 title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
-covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
+covers: [intents, plugins, payments, bookings, apps, membership, seo, security, ai-client]
 verified_against: "7.2"
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # What do you need to do?
@@ -102,6 +102,9 @@ Keep WordPress for content and accounts, render the front end in any framework t
 
 ### Let AI agents operate a site
 Expose site actions with the Abilities API and serve them over MCP with the MCP Adapter. [core/apis.md](core/apis.md), [apps/agent-ready.md](apps/agent-ready.md).
+
+### Add AI features to a site or plugin
+Use WordPress's built-in AI Client (`wp_ai_client_prompt()`, plus `wp_ai_client_embedding()` in 7.2) instead of hardcoding provider HTTP requests or building a per-plugin API-key settings page. Site owners install a provider plugin and add credentials under **Settings → Connectors**. Check `is_supported_for_text_generation()` before showing AI UI, gate calls by capability and rate-limit them. [core/apis.md](core/apis.md#ai-client-and-connectors-in-core-since-70).
 
 ## Site essentials
 

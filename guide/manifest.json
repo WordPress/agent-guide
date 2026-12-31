@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-26",
+  "generated": "2026-12-30",
   "files": [
     {
       "path": "skill.md",
@@ -256,9 +256,9 @@
         "staging"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-26",
-      "bytes": 4911,
-      "approx_tokens": 1228
+      "updated": "2026-12-28",
+      "bytes": 5233,
+      "approx_tokens": 1308
     },
     {
       "path": "apps/overview.md",

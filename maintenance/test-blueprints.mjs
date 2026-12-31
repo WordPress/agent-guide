@@ -35,6 +35,8 @@ $front = get_post( (int) get_option( 'page_on_front' ) );
 ob_start();
 do_action( 'wp_head' );
 preg_match( '/<meta name="generator" content="WordPress agent guide;[^"]*">/', ob_get_clean(), $marker );
+// A new post's link must lead to that post, so stale rewrite rules fail here.
+$post = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Permalink check', 'post_content' => 'Test' ) );
 file_put_contents( '/test-out/${ name }.json', wp_json_encode( array(
 	'wp'         => get_bloginfo( 'version' ),
 	'front_page' => $front ? $front->post_title : null,
@@ -42,6 +44,7 @@ file_put_contents( '/test-out/${ name }.json', wp_json_encode( array(
 	'post_types' => array_values( get_post_types( array( '_builtin' => false, 'public' => true ) ) ),
 	'plugins'    => get_option( 'active_plugins' ),
 	'marker'     => $marker ? $marker[0] : null,
+	'post_opens' => url_to_postid( get_permalink( $post ) ) === $post,
 	'php_errors' => error_get_last(),
 ) ) );`;
 
@@ -70,6 +73,10 @@ for ( const file of readdirSync( dir ).filter( ( f ) => f.endsWith( '.json' ) ) 
 	if ( r && ! r.error && ( ! r.front_page || r.pages.length < 3 ) ) {
 		failed = true;
 		console.log( `FAIL ${ name }: expected a front page and at least 3 pages` );
+	}
+	if ( r && ! r.error && ! r.post_opens ) {
+		failed = true;
+		console.log( `FAIL ${ name }: post links don't open the post. End the content step with flush_rewrite_rules();` );
 	}
 	checkTag( name, name.replace( /-example$/, '' ) );
 }

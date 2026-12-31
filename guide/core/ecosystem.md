@@ -3,7 +3,7 @@ title: Ecosystem
 description: How to choose plugins and themes fairly from live data, compare candidates, judge their health, and query the WordPress.org directories with their public APIs.
 covers: [plugins, themes, patterns, plugin-directory, api, plugin-health, choosing-plugins]
 verified_against: "7.2"
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Choosing plugins and themes
@@ -47,7 +47,7 @@ Two candidates that fit equally are a real choice. Tell the person what differs 
 
 ## Plugins this guide names
 
-This guide names a plugin only when it is a WordPress community project, built by WordPress.org contributor teams (bbPress, BuddyPress, Plugin Check, Performance Lab, Two Factor), or a free developer tool with no paid tier (Query Monitor). Run them through the same health gates. Everything else is chosen with the steps above.
+This guide names a plugin only when it is a WordPress community project, built by WordPress.org contributor teams (bbPress, BuddyPress, Plugin Check, Performance Lab, SMTP, Two Factor), or a free developer tool with no paid tier (Query Monitor). Run them through the same health gates. Everything else is chosen with the steps above.
 
 ## If you can't reach the directory
 

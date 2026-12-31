@@ -3259,7 +3259,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Booking a time | See [appointments.md](appointments.md) | | "appointment booking" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 | Form emails that arrive | Works with the person's mail service, test send, a log | Where messages and logs are stored | "smtp email delivery" |
-| Search listing (if core isn't enough) | Titles and descriptions, ProfessionalService schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, LocalBusiness schema or a specific type such as LegalService or AccountingService | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 
@@ -3362,7 +3362,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 # Recipes
 
-A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema is what gets the site into rich search results and AI answers.
+A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema makes the site eligible for rich search results.
 
 ## Ask the person first
 
@@ -3482,7 +3482,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Better search | Searches what people look for (custom fields included), ranks by relevance, works with the theme's search | Index size, which features are paid | "search relevance" |
 | Tables of contents | Built from headings, links work with keyboard and screen readers | | "table of contents" |
 | Private sections | Restrict pages by role or level, login, works with page caching | Membership levels, which features are paid | "restrict content", "members only" |
-| Search listing (if core isn't enough) | Titles and descriptions, FAQ and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 

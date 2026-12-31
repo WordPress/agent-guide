@@ -155,7 +155,7 @@ Core RSS lacks the tags podcast directories need, so use a podcast plugin that b
 WordPress itself is translated into 200+ locales (Settings → General → Site Language). For content in several languages, use a multilingual plugin with translated menus and URLs, a language switcher and hreflang tags. Search "multilingual".
 
 ### Add a contact form
-A forms plugin with accessible fields and errors, spam protection and entries saved on the site, plus an SMTP plugin or the host's mail service so emails actually arrive. [SMTP](https://wordpress.org/plugins/smtp/) is a WordPress community project; compare it with others for the person's needs. Search "contact form", "smtp email delivery".
+A forms plugin with accessible fields and errors, spam protection and entries saved on the site, plus an SMTP plugin or the host's mail service so emails actually arrive. [SMTP](https://wordpress.org/plugins/smtp/) is a WordPress community project; compare it with others for the person's needs. Whichever you use, keep its password in `wp-config.php` if it supports that. Search "contact form", "smtp email delivery".
 
 ### Post a job board or directory
 A jobs or directory plugin, or a custom post type ([core/data-model.md](core/data-model.md)) when the fields are simple. Search "job board", "business directory".

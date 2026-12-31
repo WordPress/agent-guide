@@ -3,7 +3,7 @@ title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
 covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
 verified_against: "7.2"
-updated: 2026-12-24
+updated: 2026-12-31
 ---
 
 # What do you need to do?
@@ -107,6 +107,13 @@ Expose site actions with the Abilities API and serve them over MCP with the MCP 
 
 ### Rank in search
 Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settings → Permalinks to "Post name". For meta descriptions, schema and social previews, use an SEO plugin. Search "seo", "schema".
+
+### Get found by AI assistants
+Ask which public pages the owner wants people to find. Put key facts in visible text. Check Settings → Reading, robots.txt and host or CDN rules for accidental blocks. Keep private pages protected.
+- [ChatGPT search](https://developers.openai.com/api/docs/bots) uses OAI-SearchBot. Ask separately about training before changing access for GPTBot.
+- For [Google AI features](https://developers.google.com/search/docs/appearance/ai-features), check that the page is indexed, eligible for a snippet and the site is included in generative AI features in Search Console.
+
+These checks can't guarantee a mention.
 
 ### Make it fast
 Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).

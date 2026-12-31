@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-26",
+  "generated": "2026-12-31",
   "files": [
     {
       "path": "skill.md",
@@ -36,9 +36,9 @@
         "security"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-24",
-      "bytes": 9806,
-      "approx_tokens": 2452
+      "updated": "2026-12-31",
+      "bytes": 10447,
+      "approx_tokens": 2612
     },
     {
       "path": "core/apis.md",

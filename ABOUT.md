@@ -66,6 +66,8 @@ Pure data (version numbers, plugin health, broken links) is checked by scripts. 
 
 ## What's verified so far
 
+**How it was made.** The guide was drafted with AI tools. A maintainer reviews and approves every change before it merges. Blueprints and the starter app are checked by running them in Playground. The guide is also tested by having coding agents build sites with and without it.
+
 - All 28 Blueprints (26 site profiles, the labelled store example and the starter app) boot on WordPress 7.2 in Playground. 25 site Blueprints install no plugins.
 - The starter app (a private reading log) passes 54 checks: sign-in required, app users land in the app and never see wp-admin, the Account screen (name, email confirmed by link, password, other devices, data download, account deletion) works and refuses wrong passwords, retries don't duplicate, input is checked and cleaned, bad IDs are rejected, one person can't see, change or delete another person's books, and the upgrade and routes are set up.
 - The 6 plugins the guide still names (community projects and free developer tools) are open in the directory and maintained. One, Plugin Check, isn't marked as tested on 7.1 or 7.2 yet.

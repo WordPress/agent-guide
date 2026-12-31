@@ -412,9 +412,9 @@
         "debugging"
       ],
       "verified_against": "7.2",
-      "updated": "2026-11-25",
-      "bytes": 6377,
-      "approx_tokens": 1594
+      "updated": "2026-12-29",
+      "bytes": 6394,
+      "approx_tokens": 1599
     },
     {
       "path": "starters/starter-app/README.md",

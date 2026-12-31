@@ -3,7 +3,7 @@ title: Security
 description: The security rules every agent must follow when writing or reviewing WordPress code, plus how to harden a site.
 covers: [security, sanitization, escaping, nonces, capabilities, sql-injection, xss, csrf, hardening, uploads]
 verified_against: "7.2"
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Security
@@ -14,7 +14,6 @@ updated: 2026-12-29
 2. **Verify intent (nonces).** Forms: `wp_nonce_field( 'myplugin_save' )` then `check_admin_referer( 'myplugin_save' )`. AJAX: `check_ajax_referer()`. REST: cookie-authenticated requests need `X-WP-Nonce` (`wp_rest`). Nonces prevent forged requests. They are not a permission check.
 3. **Sanitize input** as it arrives: `sanitize_text_field()`, `sanitize_email()`, `sanitize_key()`, `absint()`, `esc_url_raw()`, `wp_kses_post()` for allowed HTML. Unslash superglobals first: `wp_unslash( $_POST['x'] )`.
 4. **Escape output** at the moment you print it: `esc_html()`, `esc_attr()`, `esc_url()`, `esc_js()`, `wp_json_encode()`. Escape late, even data you saved yourself.
-
    Text from visitors or customers gets `esc_html()`. To keep some HTML, use `wp_kses()` with a short list of tags. `wp_kses_post()` filters, it doesn't escape: it allows `id`, `class` and `style`, so use it only for content from people trusted to write posts.
 5. **Prepare SQL.** `$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}mytable WHERE id = %d", $id )`. Never concatenate input into SQL. Prefer `WP_Query` and core APIs.
 

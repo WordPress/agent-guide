@@ -1,7 +1,7 @@
 // Boots every site Blueprint and the starter app in WordPress Playground and checks the result.
 // Usage: node maintenance/test-blueprints.mjs            against the latest stable WordPress
 //        node maintenance/test-blueprints.mjs --wp=beta  against the next release (run during beta/RC)
-// Needs Node 20+ and network access (Playground downloads WordPress and directory plugins).
+// Needs Node 24.18+ and network access (Playground downloads WordPress and directory plugins).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

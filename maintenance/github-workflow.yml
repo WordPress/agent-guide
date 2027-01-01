@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: node maintenance/update-facts.mjs
       - run: node maintenance/build.mjs
       - name: Open a PR for data-only changes
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: node maintenance/watch-feeds.mjs
       - name: Open an issue for new WordPress changes
         env:
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Boot every Blueprint and the starter app
         id: boot
         run: node maintenance/test-blueprints.mjs --wp=${{ matrix.wp }} > blueprints.txt 2>&1 || { cat blueprints.txt; exit 1; }

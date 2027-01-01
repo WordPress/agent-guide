@@ -3,14 +3,14 @@ title: Testing
 description: How to try and test WordPress changes safely - Playground and Blueprints, local environments, debugging, unit tests.
 covers: [testing, playground, blueprints, wp-env, phpunit, debugging, staging]
 verified_against: "7.2"
-updated: 2026-12-26
+updated: 2026-12-31
 ---
 
 # Testing
 
 ## WordPress Playground (start here)
 
-A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 20.18+** and runs on SQLite.
+A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 24.18+** and runs on SQLite.
 
 - Browser: https://playground.wordpress.net/
 - One-command local site (persists your files and database between runs; add `--reset` to start fresh): `npx @wp-playground/cli@latest start`
@@ -40,9 +40,13 @@ A Blueprint is a JSON file that sets up a site in one go: WordPress and PHP vers
 
 Start the code in every `runPHP` step with `<?php require '/wordpress/wp-load.php';`. Without it, WordPress functions don't exist and the Blueprint fails.
 
+If you set `permalink_structure` in `siteOptions`, end the step that creates your content with `flush_rewrite_rules();`. Without it, links to posts show the home page.
+
 If you can't run Playground yourself, give the person the whole Blueprint in one code block. Tell them to open https://playground.wordpress.net/, choose **New**, then **Write a Blueprint**, replace the sample code with yours, and choose **Create Playground**. If they get an error, ask them to send it to you, then reply with the whole corrected Blueprint. Leave out `meta`: it's optional, and Playground rejects it without an author.
 
 Site-type starters in this guide are Blueprints: [sites/index.md](../sites/index.md).
+
+Before handing the site over, open it signed out and follow every menu link and one post link. Each must open its own page, not the home page or a 404.
 
 ## Local and staging
 

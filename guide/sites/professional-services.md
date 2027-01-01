@@ -3,7 +3,7 @@ title: Professional services profile
 description: "What a professional services firm needs (law, accounting, consulting, architecture): services, people, results, insights, consultation requests and regulatory details, with plugin requirements, questions to ask and a starter Blueprint."
 covers: [sites, professional-services, law-firm, accountant, consultant, lead-generation, case-studies, compliance]
 verified_against: "7.2"
-updated: 2026-12-04
+updated: 2026-12-29
 ---
 
 # Professional services
@@ -56,7 +56,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Booking a time | See [appointments.md](appointments.md) | | "appointment booking" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 | Form emails that arrive | Works with the person's mail service, test send, a log | Where messages and logs are stored | "smtp email delivery" |
-| Search listing (if core isn't enough) | Titles and descriptions, ProfessionalService schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, LocalBusiness schema or a specific type such as LegalService or AccountingService | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 

@@ -1,7 +1,7 @@
 // Boots every site Blueprint and the starter app in WordPress Playground and checks the result.
 // Usage: node maintenance/test-blueprints.mjs            against the latest stable WordPress
 //        node maintenance/test-blueprints.mjs --wp=beta  against the next release (run during beta/RC)
-// Needs Node 20+ and network access (Playground downloads WordPress and directory plugins).
+// Needs Node 24.18+ and network access (Playground downloads WordPress and directory plugins).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,6 +35,8 @@ $front = get_post( (int) get_option( 'page_on_front' ) );
 ob_start();
 do_action( 'wp_head' );
 preg_match( '/<meta name="generator" content="WordPress agent guide;[^"]*">/', ob_get_clean(), $marker );
+// A new post's link must lead to that post, so stale rewrite rules fail here.
+$post = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Permalink check', 'post_content' => 'Test' ) );
 file_put_contents( '/test-out/${ name }.json', wp_json_encode( array(
 	'wp'         => get_bloginfo( 'version' ),
 	'front_page' => $front ? $front->post_title : null,
@@ -42,6 +44,7 @@ file_put_contents( '/test-out/${ name }.json', wp_json_encode( array(
 	'post_types' => array_values( get_post_types( array( '_builtin' => false, 'public' => true ) ) ),
 	'plugins'    => get_option( 'active_plugins' ),
 	'marker'     => $marker ? $marker[0] : null,
+	'post_opens' => url_to_postid( get_permalink( $post ) ) === $post,
 	'php_errors' => error_get_last(),
 ) ) );`;
 
@@ -71,6 +74,10 @@ for ( const file of readdirSync( dir ).filter( ( f ) => f.endsWith( '.json' ) ) 
 		failed = true;
 		console.log( `FAIL ${ name }: expected a front page and at least 3 pages` );
 	}
+	if ( r && ! r.error && ! r.post_opens ) {
+		failed = true;
+		console.log( `FAIL ${ name }: post links don't open the post. End the content step with flush_rewrite_rules();` );
+	}
 	checkTag( name, name.replace( /-example$/, '' ) );
 }
 
@@ -90,8 +97,15 @@ const expect = {
 	logged_out_list: 401, create_status: 201, create_retry_status: 200, count_after_retry: 1,
 	bad_id: 400, missing_title: 400, bad_status: 400, bad_rating: 400, count_after_bad: 1,
 	patch_status: 'finished', patch_rating: 4, patch_kept_author: 'Frank Herbert', patch_bad_rating: 400, patch_note: 'Loved it so much',
-	other_user_sees: 0, other_user_patch: 404, other_user_delete: 404, rating_untouched: 4,
-	owner_delete: 204, count_after_delete: 0, db_version: 2, rewrite: true,
+	other_user_sees: 0, other_user_patch: 404, other_user_delete: 404,
+	same_uuid_create: 201, same_uuid_id: '0b6f5c1e-2d3a-4b5c-8d9e-0f1a2b3c4d5e', same_uuid_retry: 200, same_uuid_patch: 200, same_uuid_delete: 204,
+	rating_untouched: 4,
+	owner_delete: 204, count_after_delete: 0,
+	older_book_patch: 200, new_owner_sees: '5c6f5c1e-2d3a-4b5c-8d9e-0f1a2b3c4d5e 6c6f5c1e-2d3a-4b5c-8d9e-0f1a2b3c4d5e',
+	new_owner_patch: 200, new_owner_retry: 200, new_owner_older_patch: 200,
+	moved_other_patch: 404, moved_other_delete: 404, older_other_patch: 404,
+	new_owner_delete: 204, new_owner_older_delete: 204,
+	db_version: 2, rewrite: true,
 	login_to_app: true, admin_login_unchanged: true, app_user_no_toolbar: true, admin_keeps_toolbar: true,
 	acct_username: 'other', acct_can_delete: true, acct_name: 'Reader Two',
 	email_wrong_password: 403, email_taken: 400, email_request: 200, email_pending: 'new@example.com',

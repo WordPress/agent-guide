@@ -3,7 +3,7 @@ title: Reference or knowledge base profile
 description: "What a reference, documentation or knowledge base site needs: nested guides, search, tables of contents, FAQ, glossary, versioning and feedback, with plugin requirements, questions to ask and a starter Blueprint."
 covers: [sites, documentation, knowledge-base, reference, help-center, faq, glossary, search, wiki]
 verified_against: "7.2"
-updated: 2026-12-04
+updated: 2026-12-29
 ---
 
 # Reference or knowledge base
@@ -55,7 +55,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Better search | Searches what people look for (custom fields included), ranks by relevance, works with the theme's search | Index size, which features are paid | "search relevance" |
 | Tables of contents | Built from headings, links work with keyboard and screen readers | | "table of contents" |
 | Private sections | Restrict pages by role or level, login, works with page caching | Membership levels, which features are paid | "restrict content", "members only" |
-| Search listing (if core isn't enough) | Titles and descriptions, FAQ and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 

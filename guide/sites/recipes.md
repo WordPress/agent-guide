@@ -3,12 +3,12 @@ title: Recipes profile
 description: "What a recipe site needs: recipe cards with ingredients, steps, times and nutrition, recipe schema, jump to recipe, search by course and diet, and subscriptions, with plugin requirements, questions to ask and a starter Blueprint."
 covers: [sites, recipes, food-blog, recipe-schema, wp-recipe-maker, cooking, nutrition]
 verified_against: "7.2"
-updated: 2026-12-04
+updated: 2026-12-29
 ---
 
 # Recipes
 
-A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema is what gets the site into rich search results and AI answers.
+A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema makes the site eligible for rich search results.
 
 ## Ask the person first
 

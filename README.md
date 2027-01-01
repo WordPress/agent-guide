@@ -15,7 +15,7 @@ Agents start with [guide/skill.md](guide/skill.md), which points them to the few
 
 ## Check your changes
 
-You only need this if you're changing the guide. Install [Node.js](https://nodejs.org/) 20.18 or newer, and make sure you're online. The scripts need no other setup. The last one downloads WordPress Playground by itself.
+You only need this if you're changing the guide. Install [Node.js](https://nodejs.org/) 24.18 or newer, and make sure you're online. The scripts need no other setup. The last one downloads WordPress Playground by itself.
 
 ```bash
 node maintenance/build.mjs

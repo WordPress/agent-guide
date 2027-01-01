@@ -1,7 +1,7 @@
 ---
 title: Intents
 description: Common goals (take payments, book appointments, build an app) mapped to the WordPress way to do them. Short answers, what the plugin must do, what to search for, and where to read more.
-covers: [intents, plugins, payments, bookings, apps, membership, seo, security]
+covers: [intents, plugins, payments, bookings, apps, membership, seo, security, ai-client]
 verified_against: "7.2"
 updated: 2026-12-31
 ---
@@ -103,6 +103,9 @@ Keep WordPress for content and accounts, render the front end in any framework t
 ### Let AI agents operate a site
 Expose site actions with the Abilities API and serve them over MCP with the MCP Adapter. [core/apis.md](core/apis.md), [apps/agent-ready.md](apps/agent-ready.md).
 
+### Add AI features to a site or plugin
+Use WordPress's built-in AI Client (`wp_ai_client_prompt()`, plus `wp_ai_client_embedding()` in 7.2) instead of hardcoding provider HTTP requests or building a per-plugin API-key settings page. Site owners install a provider plugin and add credentials under **Settings → Connectors**. Check `is_supported_for_text_generation()` before showing AI UI, gate calls by capability and rate-limit them. [core/apis.md](core/apis.md#ai-client-and-connectors-in-core-since-70).
+
 ## Site essentials
 
 ### Rank in search
@@ -116,10 +119,13 @@ Ask which public pages the owner wants people to find. Put key facts in visible 
 These checks can't guarantee a mention.
 
 ### Make it fast
-Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).
+Page caching first. Many hosts include it, so check there before adding a plugin. Tools → Site Health can give a hint. If the host doesn't have it, compare page caching plugins and use only one. Must have: logged-in people never get a shared cached page; cart, checkout and account pages are excluded; and a page is cleared when its content changes. Search "cache". Then image sizes and few plugins. [core/performance.md](core/performance.md).
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).
+
+### Handle privacy requests
+Core has a privacy policy page (Settings → Privacy) and tools to export or erase one person's data (Tools → Export Personal Data, Tools → Erase Personal Data). In core, erasing only anonymizes the person's comments. It can't be undone, and it doesn't delete their user account, which is a separate step. Plugin data is included only if the plugin registers it with those tools, so check that the forms, commerce and newsletter plugins do. Core has no cookie consent banner. If the site needs one, search "cookie consent". Building a plugin: [apps/features.md](apps/features.md).
 
 ### Back it up
 Use the host's backups, or a backup plugin that stores copies off the server on a schedule. Test a restore. Search "backup restore".
@@ -128,7 +134,7 @@ Use the host's backups, or a backup plugin that stores copies off the server on 
 An analytics plugin or service with privacy-friendly settings, and consent where the law requires it. Search "analytics".
 
 ### Redirect old URLs
-A redirect plugin with permanent (301) redirects and a 404 log, or redirects at the host. Search "redirect".
+A redirect plugin with permanent (301) redirects, or redirects at the host. To find old URLs, use the old sitemap, server logs, Search Console or a 404 log. Search "redirect".
 
 ### Make it accessible
 Use core blocks and a theme tagged "accessibility-ready". Add alt text, keep heading order, check color contrast. Avoid overlay plugins that claim to make a site compliant. https://make.wordpress.org/accessibility/handbook/

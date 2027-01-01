@@ -38,8 +38,8 @@
       ],
       "verified_against": "7.2",
       "updated": "2026-12-31",
-      "bytes": 11009,
-      "approx_tokens": 2752
+      "bytes": 11359,
+      "approx_tokens": 2840
     },
     {
       "path": "core/apis.md",
@@ -73,9 +73,9 @@
         "file-structure"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 3261,
-      "approx_tokens": 815
+      "updated": "2026-12-31",
+      "bytes": 3374,
+      "approx_tokens": 844
     },
     {
       "path": "core/blocks-and-themes.md",

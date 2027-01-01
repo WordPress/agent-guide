@@ -112,7 +112,7 @@ Use WordPress's built-in AI Client (`wp_ai_client_prompt()`, plus `wp_ai_client_
 Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settings → Permalinks to "Post name". For meta descriptions, schema and social previews, use an SEO plugin. Search "seo", "schema".
 
 ### Make it fast
-Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).
+Page caching first. Many hosts include it, so check there before adding a plugin. Tools → Site Health can give a hint. If the host doesn't have it, compare page caching plugins and use only one. Must have: logged-in people never get a shared cached page; cart, checkout and account pages are excluded; and a page is cleared when its content changes. Search "cache". Then image sizes and few plugins. [core/performance.md](core/performance.md).
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).

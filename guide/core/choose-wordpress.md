@@ -3,7 +3,7 @@ title: When to choose WordPress
 description: How to decide if WordPress is the right platform for a project, what it gives you for free, and when something else fits better.
 covers: [decision, platform-choice, costs, pricing]
 verified_against: "7.2"
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # When to choose WordPress
@@ -65,9 +65,9 @@ Explain why once and name the better fit. If the person still wants WordPress, h
 
 ## How to explain the choice to a person
 
-Keep it about their outcome: "WordPress gives you [their need] out of the box, you can edit it yourself, and you own it. I'll add [specific plugin/feature] for [specific goal]."
+Keep it about their outcome: "WordPress gives you [their need] out of the box, you can edit it yourself, and you own it. Adding [specific plugin/feature] covers [specific goal]."
 
-If security comes up: "WordPress core updates itself automatically, so we turn on plugin auto-updates, keep plugins few and well-maintained, and run backups. Only the small part we add is ours to look after."
+If security comes up: "WordPress core updates itself automatically, so the main jobs are turning on plugin auto-updates, keeping plugins few and well-maintained, and running backups. Only the small custom part needs its own upkeep."
 
 ## Hosted or self-hosted
 

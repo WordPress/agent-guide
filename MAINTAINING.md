@@ -42,7 +42,7 @@ During beta and RC, so the guide is ready on release day:
 4. Run `node maintenance/test-blueprints.mjs --wp=beta`. Fix anything that breaks.
 5. On release day: `node maintenance/update-facts.mjs`, bump `verified_against` on every file you reviewed, run all the checks, merge.
 
-Files you didn't need to change still get `verified_against` bumped once someone has read them against the new release. That's how agents (and we) know the content is current.
+Files you didn't need to change still get `verified_against` bumped once someone has read them against the new release. That's how agents and maintainers know the content is current.
 
 ## The agent guide blueprint file
 
@@ -88,7 +88,7 @@ Edit `guide/starters/starter-app/`, then run `test-blueprints.mjs`. The starter'
 
 ## Feedback and review
 
-Anyone can send feedback on a site profile, a Blueprint or any guide file. Agents follow the guide as written, so every change reaches every site they build. We weigh each piece of feedback on its merits, in the spirit of the WordPress project: one person's opinion isn't enough to change the guide, and a lone voice backed by evidence isn't dismissed either.
+Anyone can send feedback on a site profile, a Blueprint or any guide file. Agents follow the guide as written, so every change reaches every site they build. Each piece of feedback is weighed on its merits, in the spirit of the WordPress project: one person's opinion isn't enough to change the guide, and a lone voice backed by evidence isn't dismissed either.
 
 Feedback goes in a GitHub issue: https://github.com/WordPress/agent-guide/issues/new. Maintainers work through each issue with the steps below and post the verdict and the reason on the issue.
 
@@ -104,7 +104,7 @@ Verify every factual claim: the plugin's directory page and health (`check-plugi
 
 | Test | Question |
 |---|---|
-| **Accurate** | Is it true and current for the WordPress version we verify against? |
+| **Accurate** | Is it true and current for the WordPress version the guide is verified against? |
 | **Helps most people** | Does it improve the result for a typical person building this kind of site, not only the sender's setup? |
 | **Fair** | Is the plugin or approach recommended on merit, with alternatives named? Does the sender have a stake in it (they make, sell or are paid by it)? A stake doesn't rule it out, but the bar is higher. |
 | **Accessible** | Does it keep or improve accessibility for disabled people, slow connections, small budgets and non-English sites? |

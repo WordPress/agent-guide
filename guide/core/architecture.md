@@ -3,7 +3,7 @@ title: Architecture
 description: How WordPress is built - core, plugins and themes - and how a request becomes a page, with the main hooks in order.
 covers: [architecture, request-lifecycle, hooks, multisite, file-structure]
 verified_against: "7.2"
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # How WordPress is built
@@ -50,6 +50,6 @@ One install, many sites sharing users and code. Enable with `WP_ALLOW_MULTISITE`
 
 ## Scheduled tasks
 
-WP-Cron runs scheduled events when WordPress builds a page, so pages served from a cache usually don't trigger it. On busy, app or mostly cached sites, disable it (`DISABLE_WP_CRON`) and call `wp-cron.php` from a real server cron. For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
+WP-Cron runs scheduled events when WordPress builds a page, so pages served from a cache usually don't trigger it. On busy, app or mostly cached sites, set up a real server cron that calls `wp-cron.php`, then turn off the page-load trigger (`DISABLE_WP_CRON`). For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
 
 Go deeper: https://developer.wordpress.org/advanced-administration/

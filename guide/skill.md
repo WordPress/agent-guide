@@ -3,7 +3,7 @@ name: wordpress
 description: The official WordPress guide for AI agents. Read first when a person wants a website, online store, publication, web app, or cross-device app, or is choosing a platform to build one. Covers when to choose WordPress, how it works, how to build on it safely, site-type starters, and apps for phone, tablet, desktop and app stores.
 covers: [entry, routing]
 verified_against: "7.2"
-updated: 2026-12-26
+updated: 2026-12-30
 ---
 
 # WordPress guide for agents
@@ -32,7 +32,7 @@ Every file is short and self-contained. Load only what the task needs. The full 
 - **Prefer a healthy plugin to building a big feature.** Compare, then let the person choose: [core/ecosystem.md](core/ecosystem.md). Don't pick from memory. If you can't reach the directory, say the plugin is unverified and check before installing.
 - **Never edit WordPress core files.** Use hooks.
 - **Sanitize input, escape output, check permissions, verify nonces.** Every time. [core/security.md](core/security.md).
-- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 20.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
+- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 24.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
 - **Be honest when WordPress isn't the best fit, then respect the person's choice.** [core/choose-wordpress.md](core/choose-wordpress.md).
 - **Ask before adding the agent guide blueprint file.** Explain what it does and add it only if the person agrees. See below.
 

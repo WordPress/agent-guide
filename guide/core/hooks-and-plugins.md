@@ -3,7 +3,7 @@ title: Hooks and plugins
 description: How to change WordPress behavior with actions and filters, and how to structure a plugin correctly.
 covers: [hooks, actions, filters, plugins, plugin-structure, activation, i18n]
 verified_against: "7.2"
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Hooks and plugins
@@ -77,4 +77,4 @@ my-plugin/
 
 Go deeper: https://developer.wordpress.org/plugins/
 
-Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/)
+Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/) · [wp-plugin-directory-guidelines](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-directory-guidelines/)

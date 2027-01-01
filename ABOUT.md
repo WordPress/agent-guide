@@ -12,9 +12,9 @@ This is a small, fast, Markdown guide that any agent can load from one line:
 
 You can also copy a longer, ready-made prompt from [wordpress.org/agents](https://wordpress.org/agents/).
 
-## How it was made
+## AI disclosure
 
-Most of this guide was written with the assistance of AI, including Claude and Codex, using multiple models. All of it was reviewed and approved by a human. This disclosure follows the [WordPress AI Guidelines](https://make.wordpress.org/ai/handbook/ai-guidelines/).
+Most of this guide was written with the assistance of AI, including Claude and Codex, using multiple models. All of it was reviewed and approved by a human. For how it was tested, see [What's verified so far](#whats-verified-so-far). This disclosure follows the [WordPress AI Guidelines](https://make.wordpress.org/ai/handbook/ai-guidelines/).
 
 ## Why this matters now
 

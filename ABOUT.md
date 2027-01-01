@@ -8,9 +8,9 @@ More and more websites and apps start with a sentence typed into an AI assistant
 
 So we built a small, fast, Markdown guide that any agent can load from one line:
 
-> Read https://wordpress.org/agents/skill.md and help me build ___.
+> Read https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/skill.md and help me build ___.
 
-(That's the planned address. Every link inside the guide is relative, so it can live anywhere.)
+You can also copy a longer, ready-made prompt from [wordpress.org/agents](https://wordpress.org/agents/).
 
 ## Why this matters now
 
@@ -34,7 +34,7 @@ So we built a small, fast, Markdown guide that any agent can load from one line:
 
 ## How we made the decisions
 
-**WordPress.org first.** This belongs to the project, not to a company, so it lives on wordpress.org as the canonical source.
+**WordPress.org first.** This belongs to the project, not to a company, so it lives in the WordPress organization on GitHub, with its home page on wordpress.org.
 
 **Condense and link.** The developer handbooks are the source of truth for detail. The guide summarizes what an agent needs to decide and act, then links to the handbook page. That keeps the guide small, avoids two versions of the same docs drifting apart, and means there's less to maintain.
 
@@ -71,13 +71,5 @@ Pure data (version numbers, plugin health, broken links) is checked by scripts. 
 - The 6 plugins the guide still names (community projects and free developer tools) are open in the directory and maintained. One, Plugin Check, isn't marked as tested on 7.1 or 7.2 yet.
 - All internal links and anchors resolve. All external links work (one, Openverse, blocks scripts, so it's checked in a browser).
 - Every file is within its size limit. The whole guide is about 230 KB (~62k tokens). A typical question needs 2 or 3 files.
-
-## What's next
-
-- Get reviews from the Docs, Core AI, Performance, Security and Plugins teams.
-- Deploy to wordpress.org/agents/ and add the guide to `llms.txt`.
-- Post on Make WordPress to announce it and invite contributors, especially the docs, core AI and performance folks.
-- Add new site types as people ask for them, and promote a variant to its own profile when it grows.
-- Later: serve live plugin data with quality signals through an API or MCP server.
 
 See `MAINTAINING.md` for how to update and extend it.

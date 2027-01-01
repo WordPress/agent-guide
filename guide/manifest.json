@@ -6,7 +6,7 @@
     "stable": "7.2",
     "development": null
   },
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "files": [
     {
       "path": "skill.md",
@@ -38,8 +38,8 @@
       ],
       "verified_against": "7.2",
       "updated": "2026-12-31",
-      "bytes": 10942,
-      "approx_tokens": 2736
+      "bytes": 11009,
+      "approx_tokens": 2752
     },
     {
       "path": "core/apis.md",
@@ -681,9 +681,9 @@
         "corrections"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 5170,
-      "approx_tokens": 1293
+      "updated": "2026-12-30",
+      "bytes": 5167,
+      "approx_tokens": 1292
     },
     {
       "path": "sites/newsletter.md",
@@ -947,8 +947,8 @@
         "startup"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-04",
-      "bytes": 4723,
+      "updated": "2026-12-30",
+      "bytes": 4722,
       "approx_tokens": 1181
     }
   ]

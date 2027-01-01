@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-31. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2027-01-01. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
 
 
 <!-- file: skill.md -->
@@ -221,7 +221,7 @@ Use the host's backups, or a backup plugin that stores copies off the server on 
 An analytics plugin or service with privacy-friendly settings, and consent where the law requires it. Search "analytics".
 
 ### Redirect old URLs
-A redirect plugin with permanent (301) redirects and a 404 log, or redirects at the host. Search "redirect".
+A redirect plugin with permanent (301) redirects, or redirects at the host. To find old URLs, use the old sitemap, server logs, Search Console or a 404 log. Search "redirect".
 
 ### Make it accessible
 Use core blocks and a theme tagged "accessibility-ready". Add alt text, keep heading order, check color contrast. Avoid overlay plugins that claim to make a site compliant. https://make.wordpress.org/accessibility/handbook/
@@ -2622,7 +2622,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Multiple bylines and guest authors | Several authors per story, guest authors without logins, author archives and feeds | | "co-authors", "multiple authors" |
 | Editorial workflow | Custom statuses, an editorial calendar, notes between editors | | "editorial calendar", "editorial workflow" |
 | Newsletter and paid subscriptions | Double opt-in, unsubscribe, paid tiers if needed, export | Fees, sending cost ([newsletter.md](newsletter.md)) | "newsletter", "paid subscriptions" |
-| Search listing (if core isn't enough) | Titles and descriptions, a news sitemap and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | A news sitemap, duplicate markup with the theme, which features are paid | "seo", "schema" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 
 ## Common mistakes
@@ -3717,7 +3717,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Selling downloads and licenses | Downloads, license keys, renewals, refunds, export ([online-store.md](online-store.md)) | Fees, outside account needed | "software licensing", "digital downloads" |
 | Analytics | Page views and sources, privacy-friendly settings, consent where the law requires it | Data kept on the site or sent to a service | "analytics", "statistics" |
 | Search listing (if core isn't enough) | Titles and descriptions, SoftwareApplication schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
-| Redirects for old URLs | Permanent (301) redirects, a log of 404s, import and export | | "redirect" |
+| Redirects for old URLs | Permanent (301) redirects, import and export | A log of 404s | "redirect" |
 
 ## Common mistakes
 

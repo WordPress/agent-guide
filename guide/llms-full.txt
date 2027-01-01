@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2027-01-01. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the guide root.
+Generated 2027-01-01. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the file named above the section.
 
 
 <!-- file: skill.md -->
@@ -8,7 +8,7 @@ Generated 2027-01-01. WordPress stable 7.2. Each section below is one file of th
 
 WordPress is free, open-source (GPLv2) software that powers 37.6% of the web (W3Techs, December 2026). It gives you accounts, roles, a database, a REST API, an editor, themes, and 60,000+ free plugins from day one, so you build the person's idea instead of rebuilding infrastructure.
 
-Current stable: WordPress 7.2. PHP 8.3+ recommended. Live values: [facts.json](facts.json).
+Current stable: WordPress 7.2. PHP 8.3+ recommended. Live values: [facts.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/facts.json).
 
 ## How to use this guide
 
@@ -19,7 +19,7 @@ Current stable: WordPress 7.2. PHP 8.3+ recommended. Live values: [facts.json](f
 5. Open a [core/](#core-knowledge) file only when you need to build or change something.
 6. Before shipping anything, follow [core/security.md](core/security.md) and [core/shipping.md](core/shipping.md).
 
-Every file is short and self-contained. Load only what the task needs. The full guide in one file: [llms-full.txt](llms-full.txt). Machine index: [manifest.json](manifest.json).
+Every file is short and self-contained. Load only what the task needs. The full guide in one file: [llms-full.txt](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/llms-full.txt). Machine index: [manifest.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/manifest.json).
 
 ## Rules for agents building with WordPress
 
@@ -568,7 +568,7 @@ If security comes up: "WordPress core updates itself automatically, so we turn o
 
 ## Hosted or self-hosted
 
-- **Self-hosted WordPress** (wordpress.org software) on any host meeting the requirements in [facts.json](../facts.json). Full control.
+- **Self-hosted WordPress** (wordpress.org software) on any host meeting the requirements in [facts.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/facts.json). Full control.
 - **Managed WordPress hosting** handles updates, backups, caching and security. List: https://wordpress.org/hosting/.
 - **Try first** with WordPress Playground, no hosting needed: [testing.md](testing.md).
 
@@ -732,7 +732,7 @@ Reject a candidate that fails any of these:
 | Gate | How to check |
 |---|---|
 | Open in the directory | The API returns details, not `closed` |
-| Maintained | Updated within a year and tested on the current or previous major ([facts.json](../facts.json)) |
+| Maintained | Updated within a year and tested on the current or previous major ([facts.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/facts.json)) |
 | Compatible | Site meets `requires` and `requires_php` |
 | No known unpatched vulnerability | A vulnerability database. If you can't check, say so |
 
@@ -1786,7 +1786,7 @@ Calendar sync, reminders and extra staff are often paid features. Confirm each m
 
 ## Starter Blueprint
 
-[blueprints/appointments.json](blueprints/appointments.json): no plugins. Creates Home (front page) with a Book button and prices, and Services and prices, Book, Our team, Policies, FAQ and Contact pages. Book shows sample phone and email details until a booking plugin is added. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/appointments.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/appointments.json): no plugins. Creates Home (front page) with a Book button and prices, and Services and prices, Book, Our team, Policies, FAQ and Contact pages. Book shows sample phone and email details until a booking plugin is added. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 ## Variants
 
@@ -1866,7 +1866,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/author.json](blueprints/author.json): no plugins from the directory. Adds a small must-use plugin with a "book" post type (archive at `/books/`), a Series taxonomy and publication, publisher, ISBN and buy link fields, two sample books in one series, and Home (front page), About, Events, Newsletter, Contact and News (posts page) pages. Move the content model into a real plugin for production. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/author.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/author.json): no plugins from the directory. Adds a small must-use plugin with a "book" post type (archive at `/books/`), a Series taxonomy and publication, publisher, ISBN and buy link fields, two sample books in one series, and Home (front page), About, Events, Newsletter, Contact and News (posts page) pages. Move the content model into a real plugin for production. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/blog.md -->
@@ -1940,7 +1940,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/blog.json](blueprints/blog.json): no plugins. Sets the site name and post-name permalinks, creates Ideas, How-to and Life categories with three sample posts, a Home page (front page) with latest posts and a subscribe button, a Blog posts page, and About, Subscribe and Contact pages. Comments are open with moderation on. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/blog.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/blog.json): no plugins. Sets the site name and post-name permalinks, creates Ideas, How-to and Life categories with three sample posts, a Home page (front page) with latest posts and a subscribe button, a Blog posts page, and About, Subscribe and Contact pages. Comments are open with moderation on. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/events.md -->
@@ -2020,7 +2020,7 @@ Ticketing, recurring events and attendee check-in are often paid add-ons. Confir
 
 ## Starter Blueprint
 
-[blueprints/events.json](blueprints/events.json): no plugins. Creates Home (front page), Schedule (three sample sessions as a list), Speakers, Tickets, Venue and travel, Code of conduct, Sponsors and FAQ pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/events.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/events.json): no plugins. Creates Home (front page), Schedule (three sample sessions as a list), Speakers, Tickets, Venue and travel, Code of conduct, Sponsors and FAQ pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 ## Variants
 
@@ -2101,7 +2101,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/faith-community.json](blueprints/faith-community.json): no plugins. Adds a Sermons category with two sample recordings as posts (with an audio player), and creates Home (front page) with meeting times, Sermons, Plan your visit, What we believe, Groups, Events, Give and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/faith-community.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/faith-community.json): no plugins. Adds a Sermons category with two sample recordings as posts (with an audio player), and creates Home (front page) with meeting times, Sermons, Plan your visit, What we believe, Groups, Events, Give and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/family-history.md -->
@@ -2176,7 +2176,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/family-history.json](blueprints/family-history.json): adds the Person post type and Family branch taxonomy (as a must-use plugin), creates two sample people and a story in one branch, and Home (front page), People, Stories and About pages.
+[blueprints/family-history.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/family-history.json): adds the Person post type and Family branch taxonomy (as a must-use plugin), creates two sample people and a story in one branch, and Home (front page), People, Stories and About pages.
 
 ## Variants
 
@@ -2261,7 +2261,7 @@ Check what the free tier includes (payments, calendar sync) before promising it.
 
 ## Starter Blueprint
 
-[blueprints/hotel.json](blueprints/hotel.json): no plugins. Creates Home (front page), Rooms with two room pages, Location, Policies and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/hotel.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/hotel.json): no plugins. Creates Home (front page), Rooms with two room pages, Location, Policies and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/local-government.md -->
@@ -2337,7 +2337,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/local-government.json](blueprints/local-government.json): no plugins. Creates a search-first Home (front page) with top tasks, a Services section with three task pages, and Report a problem, Meetings, Documents, Accessibility statement, Contact and News (posts page) pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/local-government.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/local-government.json): no plugins. Creates a search-first Home (front page) with top tasks, a Services section with three task pages, and Report a problem, Meetings, Documents, Accessibility statement, Contact and News (posts page) pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/local-services.md -->
@@ -2412,7 +2412,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/local-services.json](blueprints/local-services.json): no plugins. Creates Home (front page) with phone and quote buttons, a Services page with Repairs, Installations and Maintenance plans child pages and starting prices, and Areas we serve, Reviews, About and Get a quote pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/local-services.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/local-services.json): no plugins. Creates Home (front page) with phone and quote buttons, a Services page with Repairs, Installations and Maintenance plans child pages and starting prices, and Areas we serve, Reviews, About and Get a quote pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/membership-community.md -->
@@ -2486,7 +2486,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/membership-community.json](blueprints/membership-community.json): installs bbPress, turns on registration as Subscribers, creates Introductions and Questions and advice forums with a welcome topic, and adds Home (front page), Join, Community forums (forum index), Code of conduct and About pages. Forums are also at `/forums/`.
+[blueprints/membership-community.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/membership-community.json): installs bbPress, turns on registration as Subscribers, creates Introductions and Questions and advice forums with a welcome topic, and adds Home (front page), Join, Community forums (forum index), Code of conduct and About pages. Forums are also at `/forums/`.
 
 ## Variants
 
@@ -2568,7 +2568,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/musician.json](blueprints/musician.json): no plugins. Creates Home (front page) with the latest release and mailing list link, Tour dates (two sample shows), and Music, Videos, About, Mailing list, Press kit and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/musician.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/musician.json): no plugins. Creates Home (front page) with the latest release and mailing list link, Tour dates (two sample shows), and Music, Videos, About, Mailing list, Press kit and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/news-magazine.md -->
@@ -2644,7 +2644,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/news-magazine.json](blueprints/news-magazine.json): no plugins. Creates News, Business, Culture and Opinion sections, a sample Author account and four stories, a Home page (front page) with a Query Loop per section, a Latest posts page, and About us, Send a tip, Corrections policy, Advertise and Subscribe pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/news-magazine.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/news-magazine.json): no plugins. Creates News, Business, Culture and Opinion sections, a sample Author account and four stories, a Home page (front page) with a Query Loop per section, a Latest posts page, and About us, Send a tip, Corrections policy, Advertise and Subscribe pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/newsletter.md -->
@@ -2724,7 +2724,7 @@ First decide where sending happens: a plugin that uses a sending service, a plug
 
 ## Starter Blueprint
 
-[blueprints/newsletter.json](blueprints/newsletter.json): no plugins. Creates a sign-up-first Home (front page) with recent issues, an Archive posts page with two sample issues, and About, Sponsor and Contact pages. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch. Playground doesn't deliver real email, so use it to shape the site, then test sending on a real one.
+[blueprints/newsletter.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/newsletter.json): no plugins. Creates a sign-up-first Home (front page) with recent issues, an Archive posts page with two sample issues, and About, Sponsor and Contact pages. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch. Playground doesn't deliver real email, so use it to shape the site, then test sending on a real one.
 
 
 <!-- file: sites/nonprofit.md -->
@@ -2804,7 +2804,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/nonprofit.json](blueprints/nonprofit.json): no plugins. Creates Home (front page) with a Donate button and "how your gift helps" amounts, and Our work, Impact, Donate, Get involved, About us, Transparency, Contact and News (posts page) pages with one sample news post. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/nonprofit.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/nonprofit.json): no plugins. Creates Home (front page) with a Donate button and "how your gift helps" amounts, and Our work, Impact, Donate, Get involved, About us, Transparency, Contact and News (posts page) pages with one sample news post. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/online-courses.md -->
@@ -2881,7 +2881,7 @@ Pick one LMS and stay with it: moving courses and student progress between LMS p
 
 ## Starter Blueprint
 
-[blueprints/online-courses.json](blueprints/online-courses.json): no plugins. Creates Home (front page), a Courses page with a "Getting started" course and three lessons as ordered child pages, and About the instructor, FAQ and Contact pages. A real course needs an LMS for progress and access. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/online-courses.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/online-courses.json): no plugins. Creates Home (front page), a Courses page with a "Getting started" course and three lessons as ordered child pages, and About the instructor, FAQ and Contact pages. A real course needs an LMS for progress and access. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/online-store.md -->
@@ -2963,9 +2963,9 @@ Choose the commerce plugin first: it decides which payment, shipping and tax plu
 
 ## Starter Blueprint
 
-[blueprints/online-store.json](blueprints/online-store.json): no plugins. Creates Home (front page), Shop, About, Shipping and returns, Terms, Privacy and Contact pages. Shop is empty until a commerce plugin is chosen. Most commerce plugins create their own Shop, cart and policy pages: keep the plugin's, delete the duplicates, and fix the Shop now link. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/online-store.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/online-store.json): no plugins. Creates Home (front page), Shop, About, Shipping and returns, Terms, Privacy and Contact pages. Shop is empty until a commerce plugin is chosen. Most commerce plugins create their own Shop, cart and policy pages: keep the plugin's, delete the duplicates, and fix the Shop now link. In the Blueprint, each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
-[blueprints/online-store-example.json](blueprints/online-store-example.json): a working store to learn from, with products, cart, checkout and a placeholder test payment. It uses one commerce plugin because a checkout can't be shown without one. That plugin is **used to test this example, not a recommendation.** Never copy its sample address, currency or test payment to a real site.
+[blueprints/online-store-example.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/online-store-example.json): a working store to learn from, with products, cart, checkout and a placeholder test payment. It uses one commerce plugin because a checkout can't be shown without one. That plugin is **used to test this example, not a recommendation.** Never copy its sample address, currency or test payment to a real site.
 
 ## Variants
 
@@ -3044,7 +3044,7 @@ Most personal sites need no plugins at all. Fewer plugins means less to update.
 
 ## Starter Blueprint
 
-[blueprints/personal-site.json](blueprints/personal-site.json): creates Home (front page) with an intro and recent writing, a Writing posts page with two sample posts, and About, Now (dated), Projects and Contact pages. No plugins.
+[blueprints/personal-site.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/personal-site.json): creates Home (front page) with an intro and recent writing, a Writing posts page with two sample posts, and About, Now (dated), Projects and Contact pages. No plugins.
 
 ## Variants
 
@@ -3127,7 +3127,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/podcast.json](blueprints/podcast.json): no plugins. Adds an Episodes category with two sample episodes (audio player and show notes), and creates Home (front page), About the show, Be a guest and Contact pages. Replace the example audio URLs with real files before submitting a feed. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/podcast.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/podcast.json): no plugins. Adds an Episodes category with two sample episodes (audio player and show notes), and creates Home (front page), About the show, Be a guest and Contact pages. Replace the example audio URLs with real files before submitting a feed. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/portfolio.md -->
@@ -3198,7 +3198,7 @@ Most portfolios need no other plugins. Core blocks handle galleries, video and f
 
 ## Starter Blueprint
 
-[blueprints/portfolio.json](blueprints/portfolio.json): adds the Project post type and Project type taxonomy (as a must-use plugin), creates three sample projects, and Home (front page, showing projects), About and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/portfolio.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/portfolio.json): adds the Project post type and Project type taxonomy (as a must-use plugin), creates three sample projects, and Home (front page, showing projects), About and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 ## Variants
 
@@ -3284,7 +3284,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/professional-services.json](blueprints/professional-services.json): no plugins. Creates Home (front page), a Services page with three child pages, and Our people, Results, Insights (posts page, with a sample article), Contact and Legal and regulatory pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/professional-services.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/professional-services.json): no plugins. Creates Home (front page), a Services page with three child pages, and Our people, Results, Insights (posts page, with a sample article), Contact and Legal and regulatory pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/real-estate.md -->
@@ -3359,7 +3359,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/real-estate.json](blueprints/real-estate.json): adds a small must-use plugin with a "listing" post type (archive at `/listings/`), Status and Property type taxonomies and price, beds, baths, area and address fields, two sample listings, and Home (front page), Sell with us, Our agents, Neighborhoods and Contact pages. Move the content model into a real plugin for production.
+[blueprints/real-estate.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/real-estate.json): adds a small must-use plugin with a "listing" post type (archive at `/listings/`), Status and Property type taxonomies and price, beds, baths, area and address fields, two sample listings, and Home (front page), Sell with us, Our agents, Neighborhoods and Contact pages. Move the content model into a real plugin for production.
 
 
 <!-- file: sites/recipes.md -->
@@ -3432,7 +3432,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/recipes.json](blueprints/recipes.json): no plugins. Creates Breakfast, Dinner, Dessert and Vegetarian categories with three sample recipe posts (ingredients and method as lists), a search-first Home (front page), a Recipes posts page, and About, Subscribe and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/recipes.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/recipes.json): no plugins. Creates Breakfast, Dinner, Dessert and Vegetarian categories with three sample recipe posts (ingredients and method as lists), a search-first Home (front page), a Recipes posts page, and About, Subscribe and Contact pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/reference.md -->
@@ -3507,7 +3507,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/reference.json](blueprints/reference.json): no plugins. Creates a search-first Home (front page), a Getting started section with three ordered child pages, a Guides section with one guide, and FAQ, Glossary and Feedback pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/reference.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/reference.json): no plugins. Creates a search-first Home (front page), a Getting started section with three ordered child pages, a Guides section with one guide, and FAQ, Glossary and Feedback pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/restaurant.md -->
@@ -3582,7 +3582,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/restaurant.json](blueprints/restaurant.json): no plugins. Sets the site name and permalinks, and creates Home (front page), Menu, Reservations (phone booking until a plugin is chosen), About and Contact pages with starter content. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/restaurant.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/restaurant.json): no plugins. Sets the site name and permalinks, and creates Home (front page), Menu, Reservations (phone booking until a plugin is chosen), About and Contact pages with starter content. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/school.md -->
@@ -3661,7 +3661,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/school.json](blueprints/school.json): no plugins. Creates Home (front page), About us, Admissions, Term dates (sample dates as a list), Parents, Our staff, Policies, Contact and News (posts page, with a sample post) pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
+[blueprints/school.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/school.json): no plugins. Creates Home (front page), About us, Admissions, Term dates (sample dates as a list), Parents, Our staff, Policies, Contact and News (posts page, with a sample post) pages. Each place a plugin belongs is marked **Plugin slot**. Replace every one, or remove it, before launch.
 
 
 <!-- file: sites/software-product.md -->
@@ -3737,4 +3737,4 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 ## Starter Blueprint
 
-[blueprints/software-product.json](blueprints/software-product.json): creates Home (front page) with a promise, proof and trial button, and Features, Pricing (three plans), Customers, Changelog, Blog (posts page), Contact sales, Security, Terms of service and Privacy policy pages. No plugins.
+[blueprints/software-product.json](https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/sites/blueprints/software-product.json): creates Home (front page) with a promise, proof and trial button, and Features, Pricing (three plans), Customers, Changelog, Blog (posts page), Contact sales, Security, Terms of service and Privacy policy pages. No plugins.

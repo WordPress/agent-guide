@@ -114,7 +114,8 @@ Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settin
 ### Get found by AI assistants
 Ask which public pages the owner wants people to find. Put key facts in visible text. Check Settings → Reading, robots.txt and host or CDN rules for accidental blocks. Keep private pages protected.
 - [ChatGPT search](https://developers.openai.com/api/docs/bots) uses OAI-SearchBot. Ask separately about training before changing access for GPTBot.
-- For [Google AI features](https://developers.google.com/search/docs/appearance/ai-features), check that the page is indexed, eligible for a snippet and the site is included in generative AI features in Search Console.
+- For [Google AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), check that the page is indexed and can show a snippet, and that the site is included in generative AI features in Search Console. Google Search doesn't use `llms.txt` or need special markup.
+- Other assistants with official crawler docs: [Alexa](https://developer.amazon.com/docs/amazonbot/amazonbot) (Amzn-SearchBot), [Claude](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) (Claude-SearchBot), [Copilot](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) (Bingbot), [Meta AI](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers) (Meta-WebIndexer), [Mistral](https://docs.mistral.ai/robots) (MistralAI-Index), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) (PerplexityBot) and [Siri](https://support.apple.com/en-us/119829) (Applebot). Many use a separate bot for training, so read the page before blocking one.
 
 These checks can't guarantee a mention.
 

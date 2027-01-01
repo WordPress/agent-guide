@@ -4,7 +4,7 @@
 #   2. Checks every link and every plugin's health. Failures open an issue.
 #   3. Watches dev notes, field guides, releases and Gutenberg. New items open an issue listing the files to review.
 #   4. Boots every Blueprint and the starter app on stable WordPress and on the beta/RC. Failures open an issue.
-# Nothing here publishes to wordpress.org. A person merges, then deploys.
+# Nothing here merges on its own. A person merges, and that makes the change live.
 
 name: Guide maintenance
 

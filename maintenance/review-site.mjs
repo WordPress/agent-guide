@@ -290,7 +290,7 @@ Sites built with this guide can include one small optional file, \`wp-content/mu
 
 - **What it says:** which edition and version of the guide was used, and the site profile's name (like restaurant or nonprofit), \`starter-app\` for the starter app, or \`none\`. Nothing about the site's owner, visitors, plugins or theme.
 - **What it doesn't do:** it sends nothing, stores nothing, sets no cookies and tracks no one.
-- **Why it's there:** we count these tags in public web crawls like HTTP Archive to see whether the guide works and which site types need fixing.
+- **Why it's there:** these tags can be counted in public web crawls like HTTP Archive to see whether the guide works and which site types need fixing.
 - **It respects your choices:** if your site hides WordPress's own generator tag, this tag stays hidden too.
 - **How to remove it:** delete the file. You'll find it in your dashboard under Plugins, Must-Use, as "Agent Guide Blueprint."
 `;

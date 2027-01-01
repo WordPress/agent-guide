@@ -22,7 +22,7 @@ export function guideFiles( dir = GUIDE ) {
 	return out.sort();
 }
 
-// Reads the small YAML subset our frontmatter uses: `key: value` and `key: [a, b]`.
+// Reads the small YAML subset the guide's front matter uses: `key: value` and `key: [a, b]`.
 export function readDoc( path ) {
 	const text = readFileSync( join( GUIDE, path ), 'utf8' );
 	const match = text.match( /^---\n([\s\S]*?)\n---\n/ );

@@ -1,6 +1,6 @@
 # WordPress guide for AI agents
 
-Short Markdown files that teach AI agents to plan, build and ship websites and apps on WordPress. The planned home is wordpress.org/agents.
+Short Markdown files that teach AI agents to plan, build and ship websites and apps on WordPress. The guide's home page is [wordpress.org/agents](https://wordpress.org/agents/).
 
 Agents start with [guide/skill.md](guide/skill.md), which points them to the few files each question needs.
 

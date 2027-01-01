@@ -108,9 +108,9 @@
         "pricing"
       ],
       "verified_against": "7.2",
-      "updated": "2026-12-25",
-      "bytes": 8600,
-      "approx_tokens": 2150
+      "updated": "2026-12-31",
+      "bytes": 8625,
+      "approx_tokens": 2156
     },
     {
       "path": "core/coding-standards.md",

@@ -40,9 +40,9 @@ During beta and RC, so the guide is ready on release day:
 2. Read the release's Field Guide on make.wordpress.org/core.
 3. For each change that affects how agents should build: update the matching files. Keep it short, link to the dev note.
 4. Run `node maintenance/test-blueprints.mjs --wp=beta`. Fix anything that breaks.
-5. On release day: `node maintenance/update-facts.mjs`, bump `verified_against` on every file you reviewed, run all the checks, deploy.
+5. On release day: `node maintenance/update-facts.mjs`, bump `verified_against` on every file you reviewed, run all the checks, merge.
 
-Files you didn't need to change still get `verified_against` bumped once someone has read them against the new release. That's how agents (and we) know the content is current.
+Files you didn't need to change still get `verified_against` bumped once someone has read them against the new release. That's how agents and maintainers know the content is current.
 
 ## The agent guide blueprint file
 
@@ -64,7 +64,7 @@ grep -rl 'version=2026-12' guide | xargs perl -pi -e 's/version=2026-12/version=
 ```
 
 - **Keep the tag minimal, always.** It carries only edition, version and profile. Never add plugin or theme names, version numbers of anything on the site, owner or visitor details, or anything that calls home. WordPress core turned down a header listing a site's stack for exactly these reasons ([Trac #64613](https://core.trac.wordpress.org/ticket/64613)). The tag must also keep stepping aside when a site hides WordPress's generator tag (the `has_action( 'wp_head', 'wp_generator' )` and `the_generator` check in the file).
-- **The public build discloses it.** `review-site.mjs --public` adds an "About the agent guide blueprint file" section to the overview page, because ABOUT.md isn't published. Keep it in step with the file.
+- **The public build discloses it.** `review-site.mjs --public` adds an "About the agent guide blueprint file" section to the overview page, because ABOUT.md isn't part of that build. Keep it in step with the file.
 - **New Blueprints** need the same two steps with their own `profile=`. `test-blueprints.mjs` fails any Blueprint whose generator tag is missing or names the wrong edition, version or profile.
 
 ## Adding a site type
@@ -88,7 +88,7 @@ Edit `guide/starters/starter-app/`, then run `test-blueprints.mjs`. The starter'
 
 ## Feedback and review
 
-Anyone can send feedback on a site profile, a Blueprint or any guide file. Agents follow the guide as written, so every change reaches every site they build. We weigh each piece of feedback on its merits, in the spirit of the WordPress project: one person's opinion isn't enough to change the guide, and a lone voice backed by evidence isn't dismissed either.
+Anyone can send feedback on a site profile, a Blueprint or any guide file. Agents follow the guide as written, so every change reaches every site they build. Each piece of feedback is weighed on its merits, in the spirit of the WordPress project: one person's opinion isn't enough to change the guide, and a lone voice backed by evidence isn't dismissed either.
 
 Feedback goes in a GitHub issue: https://github.com/WordPress/agent-guide/issues/new. Maintainers work through each issue with the steps below and post the verdict and the reason on the issue.
 
@@ -104,7 +104,7 @@ Verify every factual claim: the plugin's directory page and health (`check-plugi
 
 | Test | Question |
 |---|---|
-| **Accurate** | Is it true and current for the WordPress version we verify against? |
+| **Accurate** | Is it true and current for the WordPress version the guide is verified against? |
 | **Helps most people** | Does it improve the result for a typical person building this kind of site, not only the sender's setup? |
 | **Fair** | Is the plugin or approach recommended on merit, with alternatives named? Does the sender have a stake in it (they make, sell or are paid by it)? A stake doesn't rule it out, but the bar is higher. |
 | **Accessible** | Does it keep or improve accessibility for disabled people, slow connections, small budgets and non-English sites? |
@@ -136,19 +136,21 @@ The weekly job is `maintenance/github-workflow.yml`. GitHub only runs it from `.
 3. In the repository's Settings, Actions, General, allow GitHub Actions to create pull requests.
 4. Run `node maintenance/watch-feeds.mjs --init` and commit `maintenance/state/seen.json`, so the first report only lists new items.
 
-Once it's on, every Monday it refreshes version facts (opens a data-only PR), checks links and plugin health (opens an issue on failure), watches the official sources (opens an issue listing files to review), and tests every Blueprint on stable and beta (opens an issue on failure). It never deploys. A person merges, then deploys.
+Once it's on, every Monday it refreshes version facts (opens a data-only PR), checks links and plugin health (opens an issue on failure), watches the official sources (opens an issue listing files to review), and tests every Blueprint on stable and beta (opens an issue on failure). It never merges anything. A person reviews and merges, and merging is what makes a change live.
 
-## Deploying
+## How changes go live
 
-The guide isn't on wordpress.org yet. How it will be hosted there is still to be agreed with the Meta team. Deploy the contents of `guide/` only: never `maintenance/`, `ABOUT.md` or this file. Serve `.md` files as `text/markdown; charset=utf-8` and `.txt` as `text/plain`, with a cache lifetime of about an hour, matching `llms.txt`.
+The guide is live. Agents read the files in `guide/` straight from the `trunk` branch on GitHub, starting with https://raw.githubusercontent.com/WordPress/agent-guide/trunk/guide/skill.md. Merging to `trunk` publishes a change within a few minutes, so run the checks before you merge.
 
-### The public build (for search engines, AI search tools and agents)
+[wordpress.org/agents](https://wordpress.org/agents/) is the home page for people. It links to the files on GitHub and doesn't host copies, so a guide file has no address under wordpress.org/agents/. The page isn't built from this repository. If you rename, move or remove a guide file, its links on that page need updating too.
 
-When the guide has its permanent public address, build the public copy with that address:
+### Building a web copy (optional)
+
+The live guide doesn't use this. `review-site.mjs` turns the guide into a set of web pages, in case it's ever hosted outside GitHub. Build it with the address it will have:
 
 ```bash
 node maintenance/build.mjs
-node maintenance/review-site.mjs /tmp/wp-agent-guide-public --public https://wordpress.org/agents/
+node maintenance/review-site.mjs /tmp/wp-agent-guide-public --public https://example.org/agents/
 ```
 
 Use the real address, ending in `/`. The public build differs from the review copy:
@@ -158,7 +160,7 @@ Use the real address, ending in `/`. The public build differs from the review co
 - **schema.org data on every page**: a TechArticle with the WordPress version it was checked against, its last-updated date and the publisher.
 - **`sitemap.xml`** listing every page and its last-updated date.
 - **`robots.txt`** that welcomes AI crawlers by name and points to the sitemap. It only works at the root of a domain. If the guide lives in a folder of someone else's domain (like wordpress.org/agents/), send its lines to the domain's owners instead of deploying it.
-- **`llms.txt`**, a short index of the guide for AI tools. At wordpress.org, also add a link to it from wordpress.org/llms.txt.
+- **`llms.txt`**, a short index of the guide for AI tools.
 - **A generated overview page as the front page.** ABOUT.md and this file are left out, as above.
 
 The review copy (without `--public`) is unchanged: every page says noindex.
@@ -167,5 +169,5 @@ The review copy (without `--public`) is unchanged: every page says noindex.
 
 - **Docs team:** handbook links and wording.
 - **Core AI team:** Abilities API, MCP Adapter, anything agent-facing.
-- **Performance and security teams:** a review of `core/performance.md` and `core/security.md` before launch.
+- **Performance and security teams:** a review of `core/performance.md` and `core/security.md`.
 - **Plugins team:** the plugin health criteria in `core/ecosystem.md`.

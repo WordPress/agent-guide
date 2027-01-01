@@ -3,7 +3,7 @@ title: Site catalog
 description: Every common type of website, grouped, with links to profiles that list the usual pages, features, content model, plugin requirements and a starter Blueprint.
 covers: [sites, catalog, site-types, blueprints]
 verified_against: "7.2"
-updated: 2026-12-25
+updated: 2026-12-30
 ---
 
 # Site catalog
@@ -85,7 +85,7 @@ Not a site type: see [apps/overview.md](../apps/overview.md).
 
 ## Using a Blueprint
 
-Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 20.18+, no PHP or MySQL):
+Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 24.18+, no PHP or MySQL):
 
 ```bash
 npx @wp-playground/cli@latest start --blueprint=sites/blueprints/restaurant.json

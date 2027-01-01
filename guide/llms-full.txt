@@ -1,5 +1,5 @@
 # WordPress guide for agents (full text)
-Generated 2026-12-30. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the file named above the section.
+Generated 2027-01-01. WordPress stable 7.2. Each section below is one file of the guide; links are relative to the file named above the section.
 
 
 <!-- file: skill.md -->
@@ -30,7 +30,7 @@ Every file is short and self-contained. Load only what the task needs. The full 
 - **Prefer a healthy plugin to building a big feature.** Compare, then let the person choose: [core/ecosystem.md](core/ecosystem.md). Don't pick from memory. If you can't reach the directory, say the plugin is unverified and check before installing.
 - **Never edit WordPress core files.** Use hooks.
 - **Sanitize input, escape output, check permissions, verify nonces.** Every time. [core/security.md](core/security.md).
-- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 20.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
+- **Start and test in WordPress Playground with one command.** No PHP or MySQL needed, only Node.js 24.18+: `npx @wp-playground/cli@latest start` (keeps a local SQLite dev copy). [core/testing.md](core/testing.md).
 - **Be honest when WordPress isn't the best fit, then respect the person's choice.** [core/choose-wordpress.md](core/choose-wordpress.md).
 - **Ask before adding the agent guide blueprint file.** Explain what it does and add it only if the person agrees. See below.
 
@@ -197,16 +197,22 @@ Keep WordPress for content and accounts, render the front end in any framework t
 ### Let AI agents operate a site
 Expose site actions with the Abilities API and serve them over MCP with the MCP Adapter. [core/apis.md](core/apis.md), [apps/agent-ready.md](apps/agent-ready.md).
 
+### Add AI features to a site or plugin
+Use WordPress's built-in AI Client (`wp_ai_client_prompt()`, plus `wp_ai_client_embedding()` in 7.2) instead of hardcoding provider HTTP requests or building a per-plugin API-key settings page. Site owners install a provider plugin and add credentials under **Settings → Connectors**. Check `is_supported_for_text_generation()` before showing AI UI, gate calls by capability and rate-limit them. [core/apis.md](core/apis.md#ai-client-and-connectors-in-core-since-70).
+
 ## Site essentials
 
 ### Rank in search
 Core outputs clean HTML, sitemaps (`/wp-sitemap.xml`) and permalinks. Set Settings → Permalinks to "Post name". For meta descriptions, schema and social previews, use an SEO plugin. Search "seo", "schema".
 
 ### Make it fast
-Page caching on the host, image sizes, few plugins. [core/performance.md](core/performance.md).
+Page caching first. Many hosts include it, so check there before adding a plugin. Tools → Site Health can give a hint. If the host doesn't have it, compare page caching plugins and use only one. Must have: logged-in people never get a shared cached page; cart, checkout and account pages are excluded; and a page is cleared when its content changes. Search "cache". Then image sizes and few plugins. [core/performance.md](core/performance.md).
 
 ### Keep it secure
 Updates on, strong passwords, [Two Factor](https://wordpress.org/plugins/two-factor/), least-privilege roles, backups. [core/security.md](core/security.md).
+
+### Handle privacy requests
+Core has a privacy policy page (Settings → Privacy) and tools to export or erase one person's data (Tools → Export Personal Data, Tools → Erase Personal Data). In core, erasing only anonymizes the person's comments. It can't be undone, and it doesn't delete their user account, which is a separate step. Plugin data is included only if the plugin registers it with those tools, so check that the forms, commerce and newsletter plugins do. Core has no cookie consent banner. If the site needs one, search "cookie consent". Building a plugin: [apps/features.md](apps/features.md).
 
 ### Back it up
 Use the host's backups, or a backup plugin that stores copies off the server on a schedule. Test a restore. Search "backup restore".
@@ -215,7 +221,7 @@ Use the host's backups, or a backup plugin that stores copies off the server on 
 An analytics plugin or service with privacy-friendly settings, and consent where the law requires it. Search "analytics".
 
 ### Redirect old URLs
-A redirect plugin with permanent (301) redirects and a 404 log, or redirects at the host. Search "redirect".
+A redirect plugin with permanent (301) redirects, or redirects at the host. To find old URLs, use the old sitemap, server logs, Search Console or a 404 log. Search "redirect".
 
 ### Make it accessible
 Use core blocks and a theme tagged "accessibility-ready". Add alt text, keep heading order, check color contrast. Avoid overlay plugins that claim to make a site compliant. https://make.wordpress.org/accessibility/handbook/
@@ -279,7 +285,37 @@ add_action( 'rest_api_init', function () {
 
 ## Abilities API (in core since 6.9)
 
-A registry of things a site can do, each with a name, description, input and output schema, permission check and callback. Register with `wp_register_ability()`. AI tools, the REST API and the MCP Adapter can all discover and run registered abilities, so one definition serves every client. Use it to make a plugin's actions available to agents.
+A registry of things a site can do, each with a name, description, input and output schema, permission check and callback. AI tools, the REST API (`/wp-json/wp-abilities/v1/`) and the MCP Adapter can all discover and run registered abilities, so one definition serves every client.
+
+```php
+add_action( 'wp_abilities_api_categories_init', function () {
+	wp_register_ability_category( 'myapp', array(
+		'label'       => __( 'My App', 'myapp' ),
+		'description' => __( 'Actions provided by My App.', 'myapp' ),
+	) );
+} );
+
+add_action( 'wp_abilities_api_init', function () {
+	wp_register_ability( 'myapp/get-item', array(
+		'label'                 => __( 'Get item', 'myapp' ),
+		'description'           => __( 'Reads one item the current user can access.', 'myapp' ),
+		'category'              => 'myapp',
+		'required_capabilities' => array( 'read' ),
+		'input_schema'          => array( 'type' => 'integer', 'minimum' => 1 ),
+		'output_schema'         => array( 'type' => 'object' ),
+		'permission_callback'   => fn( $id ) => current_user_can( 'edit_post', $id ),
+		'execute_callback'      => 'myapp_get_item_ability',
+		'meta'                  => array(
+			'public'      => true,
+			'annotations' => array( 'readonly' => true, 'destructive' => false, 'idempotent' => true ),
+		),
+	) );
+} );
+```
+
+- **Use the matching hooks.** Register categories on `wp_abilities_api_categories_init` and abilities on `wp_abilities_api_init`. Registering outside the right hook or naming an unregistered category silently returns `null` (the notice shows only under `WP_DEBUG`).
+- **Exposure (`meta.public`, new in 7.1):** `'public' => true` marks an ability for external clients: it seeds `show_in_rest` and is inherited by the MCP Adapter (0.6.0+). Use `meta.show_in_rest` or `meta.mcp.public` to opt in or out per channel, and include `show_in_rest` alongside `public` if supporting 6.9 or 7.0. [Dev note](https://make.wordpress.org/core/2026/08/04/a-unified-public-exposure-flag-for-abilities-in-wordpress-7-1/)
+- **Annotations set the HTTP method.** Always set `readonly`, `destructive` and `idempotent`. Core's REST run controller maps `readonly: true` to `GET`, `destructive: true` with `idempotent: true` to `DELETE`, and everything else to `POST` (sending the wrong method returns 405).
 
 New in 7.2:
 
@@ -287,9 +323,54 @@ New in 7.2:
 - **Core abilities that read the site:** `core/content-query`, `core/users-query` and `core/settings-get` (needs `manage_options`). Core has none that write yet.
 - **Your own post types and settings stay hidden** from those abilities until you register them, on `init`, with `'show_in_abilities' => true`. Never set it on a setting that holds a secret. [Dev note](https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/)
 
+## AI Client and Connectors (in core since 7.0)
+
+Core includes a provider-agnostic PHP AI Client (`wp_ai_client_prompt()`, plus `wp_ai_client_embedding()` in 7.2) and a general external-service registry (**Settings → Connectors**, supporting API keys since 7.0 and `application_password` since 7.1). Use them instead of hardcoding vendor HTTP calls or building per-plugin API-key screens.
+
+```php
+$prompt = wp_ai_client_prompt( 'Summarize this post in two sentences: ' . $content );
+
+if ( ! $prompt->is_supported_for_text_generation() ) {
+	return new WP_Error( 'myapp_ai_unavailable', __( 'Configure an AI provider under Settings → Connectors.', 'myapp' ) );
+}
+
+$text = $prompt->generate_text();
+if ( is_wp_error( $text ) ) {
+	return $text;
+}
+```
+
+- **No provider is bundled in core.** Site owners install a provider plugin and add credentials under **Settings → Connectors** (providers may be paid services). Check `is_supported_for_text_generation()` before showing AI UI; without a configured provider it returns `false` and generation returns a `WP_Error`.
+- **Structured output:** pass a JSON Schema to `as_json_response( $schema )` before `generate_text()`, then decode the returned string with `json_decode()`.
+- **Tool calling:** `using_abilities()` (7.0) declares abilities to the model; it does not run them. Run the returned calls with a resolver created from the same short list (see below).
+- **Safety and cost:** call server-side only, gate every entry point with `current_user_can()`, rate-limit requests (the site owner pays per call), and treat model output as untrusted.
+- **Privacy:** prompts, and any tool results you send back, go to an outside AI provider. Send only what the task needs, and tell the site owner what is sent and to whom.
+
+Tool calling, with the abilities the model may run listed once:
+
+```php
+$allowed  = array( 'core/content-query' ); // In core since 7.2. List only what this feature needs.
+$resolver = new WP_AI_Client_Ability_Function_Resolver( ...$allowed );
+
+$result = wp_ai_client_prompt( $question )->using_abilities( ...$allowed )->generate_text_result();
+if ( is_wp_error( $result ) ) {
+	return $result;
+}
+
+$message = $result->toMessage();
+if ( $resolver->has_ability_calls( $message ) ) {
+	$tool_results = $resolver->execute_abilities( $message );
+	// Next turn: pass the whole message list (question, $message, $tool_results) to wp_ai_client_prompt(). Cap the turns.
+}
+```
+
+The resolver's list is the safety boundary: a call to any other ability returns an `ability_not_allowed` error instead of running. Allowed abilities still check the current user's permissions.
+
+Dev notes: [AI Client (7.0)](https://make.wordpress.org/core/2026/03/24/introducing-the-ai-client-in-wordpress-7-0/) · [Connectors API (7.0)](https://make.wordpress.org/core/2026/03/18/introducing-the-connectors-api-in-wordpress-7-0/)
+
 ## MCP Adapter
 
-The official package that exposes WordPress abilities as Model Context Protocol tools, so agents like Claude can operate a site directly. https://github.com/WordPress/mcp-adapter · Introduction: https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/
+The official separate plugin/package (not bundled in core) that exposes WordPress abilities as Model Context Protocol tools, so agents like Claude can operate a site directly. Since 0.6.0, its default server exposes abilities with `meta.public => true` unless `meta.mcp.public => false` opts out. https://github.com/WordPress/mcp-adapter · Introduction: https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/
 
 ## WP-CLI
 
@@ -350,7 +431,7 @@ One install, many sites sharing users and code. Enable with `WP_ALLOW_MULTISITE`
 
 ## Scheduled tasks
 
-WP-Cron runs scheduled events when pages load. On busy or app sites, disable it (`DISABLE_WP_CRON`) and call `wp-cron.php` from a real server cron. For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
+WP-Cron runs scheduled events when WordPress builds a page, so pages served from a cache usually don't trigger it. On busy, app or mostly cached sites, set up a real server cron that calls `wp-cron.php`, then turn off the page-load trigger (`DISABLE_WP_CRON`). For heavy background jobs, use a background job library such as Action Scheduler, which many plugins already include.
 
 Go deeper: https://developer.wordpress.org/advanced-administration/
 
@@ -788,7 +869,7 @@ my-plugin/
 
 Go deeper: https://developer.wordpress.org/plugins/
 
-Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/)
+Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-plugin-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-development/) · [wp-plugin-directory-guidelines](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-plugin-directory-guidelines/)
 
 
 <!-- file: core/performance.md -->
@@ -801,7 +882,7 @@ Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-sk
 2. **A persistent object cache** (Redis or Memcached) for logged-in users, stores and apps. Speeds up repeated database lookups.
 3. **Fewer, better plugins.** Each active plugin adds code to every request. Measure with [Query Monitor](https://wordpress.org/plugins/query-monitor/).
 4. **Right-sized images.** Core generates multiple sizes, `srcset` and lazy loading automatically. Upload sensible originals. WebP and AVIF are supported.
-5. **A lean block theme.** Block themes load styles only for blocks on the page.
+5. **A lean theme.** WordPress loads core block styles only for blocks on the page, in block themes and, since 6.9, in classic themes too.
 
 ## Code rules
 
@@ -815,9 +896,9 @@ Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-sk
 
 ## Measure
 
-- Core Web Vitals: PageSpeed Insights or the browser's Lighthouse.
+- Core Web Vitals: PageSpeed Insights shows real-user data if the page has enough traffic. Lighthouse is a lab test: it measures LCP and CLS, but not INP.
 - Site Health (Tools → Site Health) flags common problems.
-- [Performance Lab](https://wordpress.org/plugins/performance-lab/) ships upcoming core performance features as modules to try early.
+- [Performance Lab](https://wordpress.org/plugins/performance-lab/) helps you find and install upcoming core performance features, each as its own plugin.
 
 Go deeper: https://make.wordpress.org/performance/ · https://developer.wordpress.org/advanced-administration/performance/optimization/
 
@@ -833,7 +914,8 @@ Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-sk
 1. **Check permission.** `current_user_can( 'edit_post', $post_id )` before anything privileged. Logged in is not the same as allowed.
 2. **Verify intent (nonces).** Forms: `wp_nonce_field( 'myplugin_save' )` then `check_admin_referer( 'myplugin_save' )`. AJAX: `check_ajax_referer()`. REST: cookie-authenticated requests need `X-WP-Nonce` (`wp_rest`). Nonces prevent forged requests. They are not a permission check.
 3. **Sanitize input** as it arrives: `sanitize_text_field()`, `sanitize_email()`, `sanitize_key()`, `absint()`, `esc_url_raw()`, `wp_kses_post()` for allowed HTML. Unslash superglobals first: `wp_unslash( $_POST['x'] )`.
-4. **Escape output** at the moment you print it: `esc_html()`, `esc_attr()`, `esc_url()`, `esc_js()`, `wp_kses_post()`, `wp_json_encode()`. Escape late, even data you saved yourself.
+4. **Escape output** at the moment you print it: `esc_html()`, `esc_attr()`, `esc_url()`, `esc_js()`, `wp_json_encode()`. Escape late, even data you saved yourself.
+   Text from visitors or customers gets `esc_html()`. To keep some HTML, use `wp_kses()` with a short list of tags. `wp_kses_post()` filters, it doesn't escape: it allows `id`, `class` and `style`, so use it only for content from people trusted to write posts.
 5. **Prepare SQL.** `$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}mytable WHERE id = %d", $id )`. Never concatenate input into SQL. Prefer `WP_Query` and core APIs.
 
 ## Common mistakes agents make
@@ -941,7 +1023,7 @@ Go deeper: https://developer.wordpress.org/plugins/plugin-basics/ · https://dev
 
 ## WordPress Playground (start here)
 
-A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 20.18+** and runs on SQLite.
+A full WordPress running in the browser or from the command line. No PHP or MySQL server needed: the CLI only requires **Node.js 24.18+** and runs on SQLite.
 
 - Browser: https://playground.wordpress.net/
 - One-command local site (persists your files and database between runs; add `--reset` to start fresh): `npx @wp-playground/cli@latest start`
@@ -971,9 +1053,13 @@ A Blueprint is a JSON file that sets up a site in one go: WordPress and PHP vers
 
 Start the code in every `runPHP` step with `<?php require '/wordpress/wp-load.php';`. Without it, WordPress functions don't exist and the Blueprint fails.
 
+If you set `permalink_structure` in `siteOptions`, end the step that creates your content with `flush_rewrite_rules();`. Without it, links to posts show the home page.
+
 If you can't run Playground yourself, give the person the whole Blueprint in one code block. Tell them to open https://playground.wordpress.net/, choose **New**, then **Write a Blueprint**, replace the sample code with yours, and choose **Create Playground**. If they get an error, ask them to send it to you, then reply with the whole corrected Blueprint. Leave out `meta`: it's optional, and Playground rejects it without an author.
 
 Site-type starters in this guide are Blueprints: [sites/index.md](../sites/index.md).
+
+Before handing the site over, open it signed out and follow every menu link and one post link. Each must open its own page, not the home page or a 404.
 
 ## Local and staging
 
@@ -1078,8 +1164,8 @@ People increasingly ask an AI assistant to "add this to my list" or "book me in"
 ## Four layers, add as needed
 
 1. **A clean REST API** with schemas ([architecture.md](architecture.md)). Agents can already use it.
-2. **Abilities.** Register each meaningful action ("add book", "list bookings") with `wp_register_ability()`: a clear name, description, input and output schema, and permission check (`required_capabilities`, a `permission_callback`, or both). One definition serves REST, AI tools and MCP. See [../core/apis.md](../core/apis.md).
-3. **MCP.** Install the MCP Adapter to expose your abilities as Model Context Protocol tools. An agent connected to the site can then discover and call them. https://github.com/WordPress/mcp-adapter
+2. **Abilities.** Register each meaningful action ("add book", "list bookings") with `wp_register_ability()` on `wp_abilities_api_init` (after registering its category on `wp_abilities_api_categories_init`): clear name, description, input and output schema, permission check (`required_capabilities`, `permission_callback`, or both), `'public' => true` in `meta` (7.1+, with `show_in_rest` / `mcp.public` as per-channel overrides), and explicit `meta.annotations` (`readonly`, `destructive`, `idempotent`, which also determine the REST run HTTP method). See [../core/apis.md](../core/apis.md).
+3. **MCP.** Install the separate MCP Adapter plugin/package to expose your abilities as Model Context Protocol tools. Since 0.6.0, its default server surfaces `meta.public => true` abilities unless `meta.mcp.public => false` opts out. https://github.com/WordPress/mcp-adapter
 4. **Outbound events (webhooks).** Let people register a URL to be notified when something changes (`book.created`, `book.finished`). Send them from a background job with `wp_remote_post()`, sign each payload with an HMAC secret, retry with backoff, and log failures.
 
 ## Describe the API for machines
@@ -1095,9 +1181,9 @@ People increasingly ask an AI assistant to "add this to my list" or "book me in"
 - Ask for human confirmation in the app's design for destructive actions (bulk delete, payments) even when called by an agent.
 - Rate-limit token requests and log which token did what.
 
-## Connectors
+## External integrations
 
-Common integrations are other task, calendar and CRM tools. Build each as an optional module that uses the same REST layer and webhooks, so the core app stays simple.
+Common integrations are other task, calendar and CRM tools. Build each as an optional module that uses the same REST layer and webhooks, so the core app stays simple. For storing external service credentials, WordPress 7.0+ also includes a shared **Settings → Connectors** registry ([../core/apis.md](../core/apis.md#ai-client-and-connectors-in-core-since-70)).
 
 Coding skills (step-by-step, from [WordPress/agent-skills](../skill.md#coding-skills)): [wp-abilities-audit](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-abilities-audit/) · [wp-abilities-verify](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-abilities-verify/) · [wp-ability-development](https://github.com/WordPress/agent-skills/tree/trunk/skills/wp-ability-development/)
 
@@ -1351,7 +1437,7 @@ Serve it with `Content-Type: application/manifest+json`. Add `<link rel="apple-t
 
 ## Checks
 
-Chrome DevTools → Application panel shows manifest errors, service worker state and installability. Lighthouse reports PWA problems.
+Chrome DevTools → Application panel shows manifest errors, service worker state and installability.
 
 Go deeper: https://web.dev/explore/progressive-web-apps
 
@@ -1364,7 +1450,7 @@ The worst bugs in a web app give no error. The person taps a button, nothing hap
 
 ## Five habits that prevent most of them
 
-1. **Never use `alert()`, `confirm()` or `prompt()`.** Sandboxed frames (embeds, previews, WordPress Playground) block them. People can tick "don't let this site show dialogs". Some app wrappers don't support them. A blocked `confirm()` returns `false`, so the action silently never happens. Confirm inside the page instead, with a two-tap button, an undo message or a `<dialog>` element.
+1. **Never use `alert()`, `confirm()` or `prompt()`.** Sandboxed frames (some embeds and previews) block them unless they set `allow-modals`. People can tick "don't let this site show dialogs". Some app wrappers don't support them. A blocked `confirm()` returns `false`, so the action silently never happens. Confirm inside the page instead, with a two-tap button, an undo message or a `<dialog>` element.
 2. **Send PATCH and DELETE as POST with `X-HTTP-Method-Override`.** Some hosts, firewalls and proxies block these methods or drop their body. WordPress reads the header and routes the request correctly. `@wordpress/api-fetch` can do this for you.
 3. **Show every failure, with the server's message.** On any non-2xx response, show WordPress's own reason: `data.params` holds the per-field reason for invalid fields, `message` the general one (for example, "rating must be between 0 (inclusive) and 5 (inclusive)"). Never swallow an error, and never label every failure "check your connection".
 4. **Render from the server's response, not from what you sent.** After a save, redraw from the returned record. If the server ignored a field, the person sees it immediately instead of thinking it saved.
@@ -1613,7 +1699,7 @@ Not a site type: see [apps/overview.md](../apps/overview.md).
 
 ## Using a Blueprint
 
-Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 20.18+, no PHP or MySQL):
+Each profile has a Blueprint in `blueprints/`. Start a persistent local copy in Playground (needs only Node.js 24.18+, no PHP or MySQL):
 
 ```bash
 npx @wp-playground/cli@latest start --blueprint=sites/blueprints/restaurant.json
@@ -2536,7 +2622,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Multiple bylines and guest authors | Several authors per story, guest authors without logins, author archives and feeds | | "co-authors", "multiple authors" |
 | Editorial workflow | Custom statuses, an editorial calendar, notes between editors | | "editorial calendar", "editorial workflow" |
 | Newsletter and paid subscriptions | Double opt-in, unsubscribe, paid tiers if needed, export | Fees, sending cost ([newsletter.md](newsletter.md)) | "newsletter", "paid subscriptions" |
-| Search listing (if core isn't enough) | Titles and descriptions, a news sitemap and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | A news sitemap, duplicate markup with the theme, which features are paid | "seo", "schema" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 
 ## Common mistakes
@@ -3177,7 +3263,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Booking a time | See [appointments.md](appointments.md) | | "appointment booking" |
 | Spam on comments and forms | Works with the forms and comments in use, no puzzle that blocks people | Whether visitor data goes to an outside service | "spam protection" |
 | Form emails that arrive | Works with the person's mail service, test send, a log | Where messages and logs are stored | "smtp email delivery" |
-| Search listing (if core isn't enough) | Titles and descriptions, ProfessionalService schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, LocalBusiness schema or a specific type such as LegalService or AccountingService | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 
@@ -3280,7 +3366,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 
 # Recipes
 
-A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema is what gets the site into rich search results and AI answers.
+A food blog or recipe collection. Cooks arrive from search, usually on a phone in the kitchen, and want **the ingredients and steps, fast and readable, without losing their place.** Recipe schema makes the site eligible for rich search results.
 
 ## Ask the person first
 
@@ -3400,7 +3486,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Better search | Searches what people look for (custom fields included), ranks by relevance, works with the theme's search | Index size, which features are paid | "search relevance" |
 | Tables of contents | Built from headings, links work with keyboard and screen readers | | "table of contents" |
 | Private sections | Restrict pages by role or level, login, works with page caching | Membership levels, which features are paid | "restrict content", "members only" |
-| Search listing (if core isn't enough) | Titles and descriptions, FAQ and article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
+| Search listing (if core isn't enough) | Titles and descriptions, article schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
 
 ## Common mistakes
 
@@ -3631,7 +3717,7 @@ Choose each one with [core/ecosystem.md](../core/ecosystem.md). These are needs,
 | Selling downloads and licenses | Downloads, license keys, renewals, refunds, export ([online-store.md](online-store.md)) | Fees, outside account needed | "software licensing", "digital downloads" |
 | Analytics | Page views and sources, privacy-friendly settings, consent where the law requires it | Data kept on the site or sent to a service | "analytics", "statistics" |
 | Search listing (if core isn't enough) | Titles and descriptions, SoftwareApplication schema | Duplicate markup with the theme, which features are paid | "seo", "schema" |
-| Redirects for old URLs | Permanent (301) redirects, a log of 404s, import and export | | "redirect" |
+| Redirects for old URLs | Permanent (301) redirects, import and export | A log of 404s | "redirect" |
 
 ## Common mistakes
 
